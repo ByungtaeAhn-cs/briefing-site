@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>오늘의 지식캐쳐 — 2026-12-09</title>
+<style>
+/* ── Light default (Arctic Minimal Premium) ── */
+:root {
+  --bg: #FAFBFC;
+  --panel: #FFFFFF;
+  --panel-2: #F3F5F9;
+  --panel-3: #EEF1F6;
+  --line: #E6E9F0;
+  --line-strong: #D1D6E0;
+  --text: #1A1D26;
+  --text-dim: #363B48;
+  --text-mute: #525866;
+  --text-faint: #7B8293;
+  --accent: #4F46E5;
+  --accent-ink: #3730A3;
+  --accent-tint: #EEF0FE;
+  --warn: #B45309;
+  --warn-tint: rgba(180, 83, 9, 0.08);
+  color-scheme: light;
+}
+
+/* ── Dark opt-in (Dark Editorial Premium) ── */
+[data-theme="dark"] {
+  --bg: #0A0E1A;
+  --panel: #0F1424;
+  --panel-2: #151B2E;
+  --panel-3: #1A2138;
+  --line: #20273B;
+  --line-strong: #2C354D;
+  --text: #E8E6DF;
+  --text-dim: #C8C7C0;
+  --text-mute: #A8AEC1;
+  --text-faint: #7E869C;
+  --accent: #818CF8;
+  --accent-ink: #C7D2FE;
+  --accent-tint: #1E2145;
+  --warn: #F59E0B;
+  --warn-tint: rgba(245, 158, 11, 0.10);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 18px 64px;
+}
+a { color: var(--accent); }
+.eyebrow {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 40px 0 18px;
+}
+.section-label .title {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text);
+}
+.section-label .rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.section-label .right {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+/* Header masthead */
+header.masthead {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--line-strong);
+}
+header.masthead .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+header.masthead h1 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 0;
+  color: var(--text);
+}
+header.masthead h1 .sub {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--text-mute);
+}
+header.masthead .submeta {
+  margin-top: 10px;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  color: var(--text-mute);
+}
+header.masthead .coverage {
+  margin-top: 6px;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+
+/* Degraded banner (amber) */
+.banner-warn {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  background: var(--warn-tint);
+  color: var(--warn);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.banner-warn strong { font-weight: 700; }
+
+/* LEAD card */
+.lead {
+  border-left: 4px solid var(--accent);
+  background: var(--panel-2);
+  padding: 22px 20px;
+  border-radius: 0 8px 8px 0;
+}
+.lead .src {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 10px;
+}
+.lead h2 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.22;
+  margin: 0;
+  color: var(--text);
+}
+.lead .lede {
+  margin-top: 14px;
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.66;
+  color: var(--text-dim);
+}
+.lead .why {
+  margin-top: 14px;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text-mute);
+}
+
+/* ALSO NOTABLE cards */
+.notable-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.notable-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 18px 16px;
+}
+.notable-card .src {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 8px;
+}
+.notable-card h3 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--text);
+}
+.notable-card .lede {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+/* VIP cards */
+.vip-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.vip-card .vip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-mute);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.vip-card .vip-body { padding: 20px 18px; }
+.vip-card .vip-sender {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.vip-card .story {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+.vip-card .story h3 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+.vip-card .story p { margin: 0 0 12px; }
+.vip-card .story blockquote {
+  margin: 0 0 12px;
+  padding-left: 16px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--text);
+  font-style: italic;
+}
+.vip-card .muted {
+  color: var(--text-mute);
+  font-size: 13px;
+  font-style: italic;
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+}
+
+/* VIP source-messages accordion (원문 보기) */
+.vip-originals {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.vip-originals summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-3);
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  list-style: none;
+}
+.vip-originals summary::-webkit-details-marker { display: none; }
+.vip-originals summary::marker { display: none; }
+.vip-originals summary .count { color: var(--text-faint); margin-left: 2px; }
+.vip-bubble-list {
+  margin-top: 12px;
+  padding: 6px 14px;
+  background: var(--panel-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  list-style: none;
+}
+.vip-bubble-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  align-items: flex-start;
+}
+.vip-bubble-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+.vip-bubble-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.vip-bubble-speaker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.vip-bubble-ts {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+.vip-bubble-text {
+  display: inline-block;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 2px 10px 10px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Source summary cards */
+.source-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.source-card .src-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.source-card .src-head h3 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  margin: 0;
+}
+.source-card .src-head .kind {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-mute);
+  letter-spacing: 0.4px;
+}
+.source-card ol.three-line {
+  margin: 0;
+  padding: 12px 16px 6px;
+  list-style: none;
+  counter-reset: tl;
+}
+.source-card ol.three-line li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.source-card ol.three-line li:last-child { border-bottom: none; }
+.source-card ol.three-line li .n {
+  counter-increment: tl;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10px;
+  color: var(--text-faint);
+  padding-top: 4px;
+}
+.source-card ol.three-line li .n::before {
+  content: counter(tl, decimal-leading-zero);
+}
+.source-card ol.three-line li .t {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.source-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 16px 14px;
+}
+.source-card .tags .tag {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-ink);
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--accent-tint);
+}
+
+/* Tech mentions table */
+.tech-table {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.tech-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 56px;
+  gap: 10px;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.tech-row:last-child { border-bottom: none; }
+.tech-row .rank {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.tech-row .name {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+.tech-row .ctx {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+.tech-row .freq {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  color: var(--text-mute);
+  text-align: right;
+}
+
+/* Cross topic cards */
+.cross-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 18px;
+  margin-bottom: 12px;
+}
+.cross-card h3 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+.cross-card .desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  margin: 0 0 12px;
+}
+.cross-card .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cross-card .chip {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+footer.fin {
+  margin-top: 48px;
+  text-align: center;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Theme toggle button — top-right of masthead */
+.theme-toggle {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  color: var(--text-mute);
+  cursor: pointer;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.15s, color 0.15s;
+}
+.theme-toggle:hover {
+  background: var(--panel-3);
+  color: var(--text);
+}
+</style>
+<script>(function(){
+  var LS_KEY='briefing-theme';
+  var html=document.documentElement;
+  var saved=localStorage.getItem(LS_KEY);
+  if(saved==='dark'){html.dataset.theme='dark';}
+  function _sync(btn){
+    var dark=html.dataset.theme==='dark';
+    btn.textContent=dark?'☀️ 라이트':'🌙 다크';
+    btn.title=dark?'라이트 모드로 전환':'다크 모드로 전환';
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var btn=document.getElementById('theme-toggle');
+    if(!btn)return;
+    _sync(btn);
+    btn.addEventListener('click',function(){
+      var dark=html.dataset.theme==='dark';
+      if(dark){delete html.dataset.theme;}else{html.dataset.theme='dark';}
+      localStorage.setItem(LS_KEY,html.dataset.theme||'light');
+      _sync(btn);
+    });
+  });
+}());</script>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead"><button id="theme-toggle" class="theme-toggle" type="button">🌙 다크</button><div class="meta"><span class="eyebrow">Vol. 9 · 2026. 12. 09</span><span class="rule" style="flex:1;height:1px;background:var(--line)"></span><span class="eyebrow">8 sources · 596 signals · 5 VIPs</span></div><h1>오늘의 지식캐쳐 <span class="sub">Daily Brief</span></h1><div class="submeta">생성 2026-12-09 05:13:49.776764+00:00 · opus</div><div class="coverage">12.08 ~ 12.09 통합 브리핑(2일)</div></header>
+<div class="section-label"><span class="title">오늘의 LEAD</span><span class="rule"></span><span class="right">system-ranked</span></div><div class="lead"><div class="src">ai-friends 외 1개 · importance 0.90</div><h2>Qwen4-35B-A3B, Strata 개조판으로 Mac 상주 메모리 약 4GB 구동 사례 등장</h2><p class="lede">ai-friends에서 Qwen4-35B-A3B를 Mac 상주 메모리 약 4GB로 구동하는 Strata 엔진 개조판이 공유됨. CJK 출력 문제는 LoRA로 보정하고 thinking을 끈 채 Claude 워커로 쓰는 구성임. ai-frontier에서도 같은 모델의 로컬 구동과 변형 논의가 이어짐.</p><p class="why">WHY · 다중 방 공통 화제 + 로컬 LLM 구동 수치 제시</p></div>
+<div class="section-label"><span class="title">ALSO NOTABLE</span><span class="rule"></span><span class="right">4</span></div><div class="notable-grid"><div class="notable-card"><div class="src">ai-frontier</div><h3>Cursor, Grok Build로 이름 변경 및 멀티플레이어 에이전트 기능 출시</h3><p class="lede">ai-frontier에 Grok Build의 멀티플레이어 에이전트 기능 출시 소식이 공유됨. 28명이 69일 동안 Cursor 전체를 다시 작성했고 지표별로 3~10배 속도 향상 사례가 소개됨. Slack·Jira·GitHub에서 부르는 이름도 @Build로 바뀜.</p></div><div class="notable-card"><div class="src">샘호트만</div><h3>Nano Banana 3, 객체 단위 정밀 편집과 레이어 분리 중심 워크플로로 전환</h3><p class="lede">샘호트만이 Google AI 공식 발표를 바탕으로 Nano Banana 3 기능을 정리해 공유함. 배경·객체·텍스트 layer 분리, HEX 색상과 글꼴 지정, Gemini API SVG 출력, native 1K/2K 생성과 4K/8K upscaling 지원이 핵심임. 업스테이지 Solar 성능 소식도 함께 전달됨.</p></div><div class="notable-card"><div class="src">ai-friends</div><h3>KIST 이제현, 학회 현장의 에이전트 모델 비교와 맥미니 4대 온프레미스 시연 전언</h3><p class="lede">KIST 이제현이 학회 참관 중 본 부스와 발표 현장을 공유함. 에이전트 모델 비교와 Gemini API 도구를 다뤘고, Apple 부스의 맥미니 4대 연결 온프레미스 코딩 시연도 함께 소개함. 맥 기반 로컬 AI 연산 클러스터 이야기는 learning-masters에서도 나옴.</p></div><div class="notable-card"><div class="src">learning-masters</div><h3>learning-masters, 에이전트 도구 비교 끝에 개발용으로 Orca 권장</h3><p class="lede">김문정(배움의 달인)이 신규 영상 「AI 교육의 함정: Alpha School이 말하지 않는 진실」을 공유하며 AI 시대 생존 전략 논의를 이끎. Orca·herdr·그록봇·오픈봇 등 에이전트 도구 비교에서 방장은 개발용으로 Orca 권장. 사용자들은 Orca의 높은 램 점유와 약 2일마다 반복되는 업데이트 경험을 공유함.</p></div></div>
+<div class="section-label"><span class="title">VIP 다이제스트</span><span class="rule"></span><span class="right">6</span></div><article class="vip-card"><div class="vip-meta">VIP 01 · ai-friends · 29건 발언</div><div class="vip-body"><div class="vip-sender">KIST 이제현</div><div class="story"><h3>KIST 이제현, 학회 현장에서 본 에이전트 모델 비교와 Gemini API 도구</h3><p>학회 참관 중 부스와 발표 현장 관찰 공유. Apple 부스의 맥미니 4대 연결 온프레미스 코딩 시연도 함께 소개함.</p><p>고려대 발표에서 arXiv 논문정보 탐색이 막혔을 때 나타난 **모델별 행동 차이** 전달. GPT는 즉시 선회, Claude는 숙고, Gemini는 헤맴. 단 Neon and beyond 이전 모델 대상 연구임. 구글 부스에서 **Gemini API CLI** 시연 확인, 지난 11월 출시된 Decisions API도 공유함. 데이터 증가에 따른 API 비용 부담 언급, Qwen4 35B-A3B의 Mac Studio·oMLX 셋업 글 추천.</p><blockquote>GPT는 곧장 선회하고, 클로드는 생각하고, Gemini는 헤맨다 (...) 였습니다</blockquote><blockquote>학회장 구글 부스에서 시연을 봤는데, 아주 깔끔해보이더군요. 에이전트한테 일시키기 좋아보였습니다.</blockquote><p>에이전트 설계 시 모델별 막힘 대응 성향 차이가 참고 지점. Gemini API CLI는 에이전트 작업 위임 도구 후보, Qwen4 로컬 셋업은 API 비용 절감 경로로 검토 가치 있음.</p></div><details class="vip-originals"><summary>원문 보기 <span class="count">(29건)</span></summary><ol class="vip-bubble-list" aria-label="KIST 이제현 원문 메시지"><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-07T19:50:00">12/7 19:50</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">??? 자네 대학원에 오지 않겠나?</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-07T22:38:00">12/7 22:38</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">인상깊었던 부스 사진 하나 드립니다.
+Apple 부스인데, &quot;on premise coding 잘돼요!&quot; 하면서 맥미니 4개 붙여놨습니다 (...)</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-08T07:35:00">12/8 07:35</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">어디나 수작업이...</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-08T09:58:00">12/8 09:58</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">너무 굉장한데</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-08T09:58:00">12/8 09:58</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">대체 AI들은 뭘 품고 있길래 저렇게 되는걸까요 ㅎㄷㄷ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-08T09:59:00">12/8 09:59</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">스마트글라스 시판되고 있으니 탑재도 충분히 될 것 같아요. html + GPS면.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T07:28:00">12/9 07:28</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">&quot;남들 하는대로만 따라 살지 말고 여행을 떠나라. 새로운 경험을 많이 하고 늘 새롭게 살아라&quot; 
+이런 이야기같은데, 에이전트가 아니라 사람에게 해도 되는 말 같습니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T07:41:00">12/9 07:41</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">에이전트 행동제어 관련 강화학습 강연인데, 도덕시간 같아요 (...)</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T08:44:00">12/9 08:44</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">어제 고려대 분 발표에서, 세 모델이 정보를 찾다가 막혔을 때 행동이 다르다는게 인상깊었어요. arXiv 논문정보 한정이었는데,
+
+GPT는 곧장 선회하고, 클로드는 생각하고, Gemini는 헤맨다 (...) 였습니다</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T08:56:00">12/9 08:56</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이 연구는 Neon and beyond 나오기 전 모델들 대상입니다</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T09:07:00">12/9 09:07</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">What is the Gemini API CLI? (and when to use it) https://share.google/rJXFGgulEQBwImKbu</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T09:07:00">12/9 09:07</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">학회장 구글 부스에서 시연을 봤는데, 아주 깔끔해보이더군요. 에이전트한테 일시키기 좋아보였습니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T09:09:00">12/9 09:09</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">아시는 분들도 있겠지만 지난 11월에 이것도 나왔습니다.
+
+Decisions API - Gemini API | Google AI Studio https://share.google/v7cXF5sjRWQCrv3tQ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T09:30:00">12/9 09:30</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">메타 스마트글라스입니다 ㅎ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T10:08:00">12/9 10:08</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">저도 좀 이렇게 해야겠습니다. 데이터가 많아지니 API 비용이 점점 많이 들어요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T10:17:00">12/9 10:17</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">그렇잖아도 Qwen4 좋다는 후기를 봤는데 뭔가 만드셨군요?</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T10:31:00">12/9 10:31</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://duckblog.dev/blog/ai/qwen4-35b-a3b-mac-studio-omlx-setup</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T10:31:00">12/9 10:31</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이 글도 좋았어요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T10:35:00">12/9 10:35</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">어제 3시에 와볼걸 그랬네요 ㅎ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T10:39:00">12/9 10:39</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">확실히 좋아졌군요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T12:30:00">12/9 12:30</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">사진 3장</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T12:31:00">12/9 12:31</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">연구 외적으로도 많이 배웁니다</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T12:42:00">12/9 12:42</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">맞습니다. 측정할게 있고 안할 게 있다는 말씀이예요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T12:45:00">12/9 12:45</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">&quot;측정하면 관리된다&quot;는, 피터 드러커의 말로 잘못 퍼진 미신에 빠진 사람들이 많죠</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T12:46:00">12/9 12:46</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">측정할 일이 있고, 측정하지 말아야 할 일이 있고, 다양한 관점에서 볼 일이 있다는 말씀입니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T12:49:00">12/9 12:49</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">사진</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T12:49:00">12/9 12:49</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">강연 제목 ㅎ </div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T12:54:00">12/9 12:54</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">그래서 현실이 아닙..</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-09T13:05:00">12/9 13:05</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">정확하십니다 ㅎ</div></div></li></ol></details></div></article><article class="vip-card"><div class="vip-meta">VIP 02 · ai-friends · 4건 발언</div><div class="vip-body"><div class="vip-sender">원자력연구원 유용균</div><div class="story"><h3>원자력연구원 유용균, 다시보기 없는 라이브 강연 공유</h3><p>YouTube 라이브 강연 링크 공유. 연사의 인사이트에 대한 공학자 관점 평가도 덧붙임.</p><p>프렌즈 행사와 달리 다시보기 미제공 강연이라는 점 안내함.</p><blockquote>공돌이 머리로 생각하지 못한 영역까지 영감을 주는 것 같습니다.</blockquote><p>기술 세부 없는 단신이나, 다시보기 불가 라이브라 당일 시청 여부 판단이 필요한 항목.</p></div><details class="vip-originals"><summary>원문 보기 <span class="count">(4건)</span></summary><ol class="vip-bubble-list" aria-label="원자력연구원 유용균 원문 메시지"><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="원자력연구원 유용균">원</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">원자력연구원 유용균</span><time class="vip-bubble-ts" datetime="2026-12-08T14:08:00">12/8 14:08</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://www.youtube.com/live/D-KJz6PdSEw?si=yVHhwTsDcQgptkL9</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="원자력연구원 유용균">원</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">원자력연구원 유용균</span><time class="vip-bubble-ts" datetime="2026-12-08T16:58:00">12/8 16:58</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">인사이트는 분명 있으신듯... </div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="원자력연구원 유용균">원</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">원자력연구원 유용균</span><time class="vip-bubble-ts" datetime="2026-12-08T16:59:00">12/8 16:59</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">공돌이 머리로 생각하지 못한 영역까지 영감을 주는 것 같습니다. 유투브는 안봐서 대체 어떻게 활동하셨길래(...)</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="원자력연구원 유용균">원</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">원자력연구원 유용균</span><time class="vip-bubble-ts" datetime="2026-12-08T17:21:00">12/8 17:21</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">프렌즈 행사와 다르게 다시보기 안됩니다 ㅜㅜ </div></div></li></ol></details></div></article><article class="vip-card"><div class="vip-meta">VIP 03 · ai-frontier · 7건 발언</div><div class="vip-body"><div class="vip-sender">허민</div><div class="story"><h3>허민, 소규모 팀의 생산성과 &#x27;어떻게 팔 것인가&#x27;로 옮겨 간 경쟁 축</h3><p>다른 참여자가 공유한 콘텐츠에 반응한 뒤 본인 X 게시물을 공유하며 시작된 발언. 작은 집단의 생산 속도가 지금보다 더 빨라질 것이라는 전망 제시.</p><p>혼자 일하든 소규모 조직을 꾸리든 비즈니스하기 좋은 시대라는 진단. 모두가 만드는 시대에 들어섰기 때문에 경쟁의 중심이 **무엇을 만들지에서 어떻게 팔지로 이동** 중이라는 관점. 근거로 직접 만든 번역기를 DeepL보다 압도적으로 많이 쓰는 개인 사례 제시. 매일 쓰면서 불편한 점과 추가하면 좋을 기능을 바로 반영하는 **자기 사용 기반 반복 개선** 방식.</p><blockquote>이제 뭘만들지에서 어떻게 팔지가 더 중요해지고 있습니다.</blockquote><blockquote>저만해도 딥엘보다 제가 만든 번역기를 지금은 압도적으로 더 많이 사용합니다</blockquote><p>범용 SaaS를 자작 도구로 대체해 매일 쓰는 실전 사례이자, 1인 AI 크리에이터에게는 만드는 능력보다 유통과 판매 역량이 차별점이 되는 국면이라는 신호.</p></div><details class="vip-originals"><summary>원문 보기 <span class="count">(7건)</span></summary><ol class="vip-bubble-list" aria-label="허민 원문 메시지"><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-07T19:15:00">12/7 19:15</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">오 보겠습니다:)</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-08T08:07:00">12/8 08:07</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/minheo93698092/status/2130074225499373953?a=5cmg-ZvcpoAVkxiOcdo&amp;s=46</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-08T08:08:00">12/8 08:08</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이제 작은 집단의 생산속도가 엄청나게 빨라질겁니다
+지금보다더</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-08T08:08:00">12/8 08:08</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">혼자해도 좋고 소규모로 조직을 이뤄 비즈니스를 하기 너무 좋은 시대입니다</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-08T08:09:00">12/8 08:09</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이제 뭘만들지에서 어떻게 팔지가 더 중요해지고 있습니다. 
+모두가 다 만드는 시대에 접어 들었습니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-08T08:10:00">12/8 08:10</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">저만해도 딥엘보다 제가 만든 번역기를 지금은 압도적으로 더 많이 사용합니다</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-08T08:10:00">12/8 08:10</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">매일매일 쓰면서 불편하거나 추가되면 좋을거 추가합니다</div></div></li></ol></details></div></article><article class="vip-card"><div class="vip-meta">VIP 04 · ai-frontier · 0건 발언</div><div class="vip-body"><div class="vip-sender">네루</div><div class="muted">이 VIP는 오늘 집계된 발언이 없습니다.</div></div></article><article class="vip-card"><div class="vip-meta">VIP 05 · learning-masters · 67건 발언</div><div class="vip-body"><div class="vip-sender">김문정(배움의 달인)</div><div class="story"><h3>김문정(배움의 달인), 용도별 AI 도구 추천과 노동·교육 격차 전망</h3><p>신규 영상 「AI 교육의 함정: Alpha School이 말하지 않는 진실」 공유를 계기로 AI 시대 생존 전략 논의를 주도함. 개발 도구 선택 질문에도 직접 답변함.</p><p>- **용도별 도구 추천**: 개발에는 orca, 터미널 기준으로는 herdr, 봇 기준으로는 그록봇·오프봇을 꼽음. 모든 도구를 직접 써본 뒤 내린 평가이며, 결론은 &quot;편한 것&quot;을 고르라는 권고임.<br>- **고용 구조 전망**: 능력 있는 사람은 월 1000만원 정규직 1곳보다 월 300만원 파트타임 3~4곳에 개인사업체를 더하는 조합이 될 것으로 예상함. 능력보다 자본의 비중이 커졌다고 보며, 구독료를 0원·월 3만원·월 1000만원 쓰는 사람 사이의 격차를 지적함.<br>- **교육**: Alpha School 리서치 과정에서 교육 빈부격차 확대와 1:1 멘토링 수요 증가를 전망함. 질문 개수를 고정한 채 원문을 개선하는 **AI 시대 글쓰기·문해력 프로그램**을 소개함. 질문을 채우는 동안 지문을 반복해 읽게 되고 그 과정이 기록으로 남는 구조임.<br>- **하드웨어**: 삼성 램 가격 20% 인상 소식을 전함. 맥북 프로를 추가 도입해 **128 사양 2대 구성**을 검토 중임.</p><blockquote>개발할거면 orca 쓰세요. 그런데 터미널로 보면 herdr가 더 좋고, 봇으로 보면 그록봇이나 오프봇이 더 좋아요</blockquote><blockquote>이제 뭐 안전한 직군 없습니다. 독자생존</blockquote><p>직접 써본 경험에 근거해 용도별로 나눈 도구 목록이라 비교 후보로 바로 쓸 만한 자료임. 램 가격 인상 시점의 128 사양 맥북 프로 2대 구성 계획은 하드웨어를 미리 확보하는 판단의 참고 사례임.</p></div><details class="vip-originals"><summary>원문 보기 <span class="count">(67건)</span></summary><ol class="vip-bubble-list" aria-label="김문정(배움의 달인) 원문 메시지"><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-07T16:37:00">12/7 16:37</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">곧 나온답니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-07T16:44:00">12/7 16:44</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/reallygood83/status/2129843564184215632?a=5q7OMYdeIA1IL9FkqY4&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-07T16:46:00">12/7 16:46</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">코인은 저점대비 15% 빠르게 반등했네요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-07T20:54:00">12/7 20:54</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">개발할거면 orca 쓰세요. 그런데 터미널로 보면 herdr가 더 좋고, 봇으로 보면 그록봇이나 오프봇이 더 좋아요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-07T21:23:00">12/7 21:23</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">전 모든 것을 다 씁니다. 정도의 차이만 있을 뿐..
+써봐야 알려드릴 수 있으니까요. 그런데 굳이 그럴필요가 있을까? 싶습니다. 편한 것 쓰세요..</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T08:15:00">12/8 08:15</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">AI 교육의 함정: Alpha School이 말하지 않는 진실
+https://youtu.be/jGT5RU8-5cI</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T08:16:00">12/8 08:16</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">새.영상입니다</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T09:12:00">12/8 09:12</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/reallygood83/status/2130092700464746817?a=e3tpInTyKUmwqFPhe-4&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T10:07:00">12/8 10:07</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">나중에.말씀드릴게요 ㅠ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T10:49:00">12/8 10:49</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">진우샘 할 말이 참 많아도 담에 통화해요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T10:52:00">12/8 10:52</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">메일 갔습니다. 스팸 확인해보실래요?</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:11:00">12/8 11:11</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">공부해야지요 뭐
+메시지가 삭제되었습니다.
+메시지가 삭제되었습니다.
+메시지가 삭제되었습니다.
+메시지가 삭제되었습니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:14:00">12/8 11:14</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">초격차!!</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:14:00">12/8 11:14</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">제이슨님 컴퓨팅은 초격차!!</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:14:00">12/8 11:14</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">거기에 공부까지 해서 쫙 벌리세요 방법 없어요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:15:00">12/8 11:15</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">와 미국 다녀오셨어요?</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:15:00">12/8 11:15</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">저랑 비슷한 생각하시네요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:16:00">12/8 11:16</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">전 하루하루 무섭네요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:16:00">12/8 11:16</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">순식간입니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:16:00">12/8 11:16</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">제 아는 세무사님도 고객들 폐업때문에 우울해하시더라구요 ㅜㅜ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:17:00">12/8 11:17</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">버티세요. 기회가 옵니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:18:00">12/8 11:18</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이제 뭐 안전한 직군 없습니다. 독자생존</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:18:00">12/8 11:18</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">미래 예측 의미 있나요 ㅎㅎㅎ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:19:00">12/8 11:19</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">그냥 하루하루 최선을 다해서! 
+확실한 것은 1-2년 안에 제대로 벌어야 할 것 같습니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:20:00">12/8 11:20</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">농사짓고 싶습니다</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:20:00">12/8 11:20</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">진심</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:21:00">12/8 11:21</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">월 1000만원 짜리 회사 1개 다니는 것보다
+300짜리 3개~4개 다닐 것 같아요 앞으로
+능력이 출중한 사람들은요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:22:00">12/8 11:22</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">회사 인건비 부담 절감, 개인의 시간적 여유 및 자유도 증대</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:22:00">12/8 11:22</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">전제는 개인 능력이 출중하다는 조건</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:23:00">12/8 11:23</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">개인사업체 + 파트타임 회사 N개</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:23:00">12/8 11:23</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">회사들도 능력자들도 정규직 싫어할 것 같아요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:24:00">12/8 11:24</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">능력도 능력인데 자본(돈)이 압도적으로 중요해졌어요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:24:00">12/8 11:24</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">구독료 0
+구독료 3만
+구독료 월 1000쓰는 사람 격차</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:25:00">12/8 11:25</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">AWS 후기 짧게라도 남겨주세요.
+저 아는 대표님도 가셨는데</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:25:00">12/8 11:25</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">삼성 램 20% 올렸어요, 가격</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:25:00">12/8 11:25</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">어제</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:26:00">12/8 11:26</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">AI 교육의 함정: Alpha School이 말하지 않는 진실
+https://youtu.be/jGT5RU8-5cI</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:27:00">12/8 11:27</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이 영상 찍으려고 리서치 하면서 느꼈습니다. 
+교육도 빈부격차가 아주 커질 것 같다는…
+1:1 멘토링 교육 수요가 생길것 같다는</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:27:00">12/8 11:27</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">그 와중에 엔비디아는 ㅠㅠ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:29:00">12/8 11:29</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">아무래도 그렇지요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:35:00">12/8 11:35</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">잘 모르는 분들을 위해서 이미지로 ^^</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:37:00">12/8 11:37</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">뭐 기다리에서 내년에 뇌에 칩 꽂는다니까 ㅎㅎㅎ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:38:00">12/8 11:38</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">뇌에 칩 꽂으면 부정행위 어떻게 잡지 ㅎㅎㅎ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:38:00">12/8 11:38</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://www.dementianews.co.kr/news/articleView.html?idxno=11291</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:42:00">12/8 11:42</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이젠 안경원에서 스마트글래스 판매하셔야지요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T11:42:00">12/8 11:42</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">저희 공동구매 안됩니까?</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T12:13:00">12/8 12:13</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">다시 보냅니다~</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T12:28:00">12/8 12:28</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이거 한번 해보세요.!</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T12:29:00">12/8 12:29</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/reallygood83/status/2130136714991833525?a=RukgkLNOu8CL83p4C4Y&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T12:30:00">12/8 12:30</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">질문 갯수를 픽스해서 (무조건 갯수 채워야 함) 원문을 개선시켜야 하는데,
+질문(요청) 갯수 채우기가 어렵네요.
+해보시면 아시겠지만 5개 요청해서 개선하기도 쉽지 않습니다.
+그 과정에서 지문을 반복해서 읽게 됩니다.
+과정은 기록으로 남구요.
+제가 생각하는 AI 시대 글쓰기, 문해력 향상 프로그램 입니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T12:40:00">12/8 12:40</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">저는 살아남을 겁니다.!! 여기 계신 분들 같이 살아남으시지요~~!!</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T13:24:00">12/8 13:24</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">꿈이 기억도 안납니다. </div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T15:49:00">12/8 15:49</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">노션 재입성</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T15:49:00">12/8 15:49</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">얘네도 쿠팡처럼 할지 궁금하네요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T19:44:00">12/8 19:44</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">8시에 시작입니다. 지금 들어오셔도 됩니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T22:19:00">12/8 22:19</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">제가 본 옵시디언 기초 강의 중에 최고였습니다!!!</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T22:19:00">12/8 22:19</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">전 절대 못하는^^</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T22:22:00">12/8 22:22</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">아까 링크 공유해드렸는데 들어오시지 그러셨어요 ㅠㅠ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T22:23:00">12/8 22:23</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">전 힘들더라구요 ㅎㅎ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T22:23:00">12/8 22:23</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">2주 뒤에 뵙겠습니다~</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T22:25:00">12/8 22:25</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">요한님 오마주 ㅋㅋ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T22:30:00">12/8 22:30</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">다음에 들어오시면 되지요^^</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T23:24:00">12/8 23:24</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://www.threads.com/share/F3Wtx6nUq</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-08T23:24:00">12/8 23:24</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이제 핵보다 로봇이 무섭네요 </div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-09T10:13:00">12/9 10:13</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">맥북 프로 한 개 더 들여오려 합니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-09T10:50:00">12/9 10:50</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">128 2개로 구축해볼까 싶네요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-09T10:55:00">12/9 10:55</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/reallygood83/status/2130480975264223428?a=O25bWLlDNSJyj5S0WYw&amp;s=20</div></div></li></ol></details></div></article><article class="vip-card"><div class="vip-meta">VIP 06 · 샘호트만 · 3건 발언</div><div class="vip-body"><div class="vip-sender">샘호트만 @ai.sam_hottman</div><div class="story"><h3>샘호트만, Nano Banana 3 정밀 편집 전환과 업스테이지 Solar 성능 전언</h3><p>Google AI 공식 발표 기반 **Nano Banana 3** 기능 정리 공유. 업스테이지 Solar 성능 소식과 2차 프리오더 오픈 링크도 함께 전달.</p><p>Nano Banana 3의 핵심은 장면 전체를 다시 만들지 않는 **정밀 편집 workflow**임. tap·doodle·prompt로 특정 객체만 교체하고, 평면 이미지를 배경·객체·텍스트 layer로 분리함. HEX 색상·글꼴 지정, 배경 투명화, Flow Tools·Gemini API 경유 SVG 출력 지원. native 1K/2K 생성과 일부 표면 4K/8K upscaling 지원. 별도로 **업스테이지 Solar**가 Qwen과 유사한 성능이라는 페이스북 공유글 소개.</p><blockquote>평면 이미지를 배경·객체·텍스트 layer로 나누고 가려진 영역을 채워, 부분별 수정이 가능한 구조로 전환</blockquote><blockquote>업스테이지 solar model이 중국모델 qwen과 유사한 퍼포먼스를 낸다고 하네용</blockquote><p>이미지 모델 경쟁축이 단발 생성 품질에서 layer 기반 반복 편집으로 옮겨가는 신호. Gemini API SVG 출력은 디자인 자산 파이프라인 자동화 후보. Solar 비교는 벤치마크 수치 없는 전언 수준이라 원문 확인 필요.</p></div><details class="vip-originals"><summary>원문 보기 <span class="count">(3건)</span></summary><ol class="vip-bubble-list" aria-label="샘호트만 @ai.sam_hottman 원문 메시지"><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="샘호트만 @ai.sam_hottman">샘</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">샘호트만 @ai.sam_hottman</span><time class="vip-bubble-ts" datetime="2026-12-09T10:41:00">12/9 10:41</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://naver.me/G6RecgHp
+
+2차 프리오더 열렸네요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="샘호트만 @ai.sam_hottman">샘</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">샘호트만 @ai.sam_hottman</span><time class="vip-bubble-ts" datetime="2026-12-09T11:15:00">12/9 11:15</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">[Nano Banana 3, 이미지 생성에서 정밀 편집 workflow로]
+
+1. 장면 전체를 다시 만들지 않고 tap, doodle, prompt로 특정 객체만 바꾸면서 나머지 장면의 일관성 유지
+2. 평면 이미지를 배경·객체·텍스트 layer로 나누고 가려진 영역을 채워, 부분별 수정이 가능한 구조로 전환
+3. HEX 색상·글꼴 지정과 배경 투명화를 지원하며, Flow Tools 또는 Gemini API에서 SVG 출력도 요청 가능
+4. 다중 턴 편집, 캐릭터·브랜드 일관성, 텍스트·번역을 강화; native 1K/2K 생성과 일부 표면의 4K/8K upscaling 지원
+
+https://x.com/GoogleAI/status/2130347339936088108</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="샘호트만 @ai.sam_hottman">샘</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">샘호트만 @ai.sam_hottman</span><time class="vip-bubble-ts" datetime="2026-12-09T12:35:00">12/9 12:35</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">업스테이지 solar model이 중국모델 qwen과 유사한 퍼포먼스를 낸다고 하네용
+
+https://www.facebook.com/share/1Dsh8rdycv/</div></div></li></ol></details></div></article>
+<div class="section-label"><span class="title">소스별 요약</span><span class="rule"></span><span class="right">8</span></div><article class="source-card"><div class="src-head"><h3>ai-friends</h3><span class="kind">kakao-open · 257건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">Qwen4-35B-A3B를 Mac에서 상주 메모리 약 4GB로 구동하는 Strata 엔진 개조판이 공유됨. CJK 출력 문제는 LoRA로 보정하고, thinking을 끈 채 Claude 워커로 활용함.</span></li><li><span class="n"></span><span class="t">Neon·Fable·Astra·Carbon 간 debate 123건을 전수조사한 결과, 통계 처리는 환각이 가장 적은 Astra 권장, 방대한 자료 탐색은 Neon·Carbon이 우위로 정리됨.</span></li><li><span class="n"></span><span class="t">Claude Opus 5.5 구독판에서 컴팩션 품질이 떨어졌다는 너프 논란이 제기됨. 로컬 모델에 업무를 나눠 맡겨 비용을 $100에서 $5 수준까지 낮춘 사례도 공유됨.</span></li><li><span class="n"></span><span class="t">나노 바나나3 출시와 Gemini API CLI·Decisions API 소개가 이어짐. Lean 4로 스킬의 순환참조·누락 오류를 검증하는 기법이 화제가 됨.</span></li><li><span class="n"></span><span class="t">검열을 푼 모델로 운영서버 해킹 시뮬레이션을 돌리자 3시간 동안 자율 행동함. 이에 프롬프팅보다 분류기·룰 기반 훅으로 행동을 막는 억제기가 필요하다는 의견이 제기됨.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">GitHub</span><span class="tag">Qwen4-35B-A3B</span><span class="tag">Gemini</span><span class="tag">Mac mini</span></div></article><article class="source-card"><div class="src-head"><h3>ai-frontier</h3><span class="kind">kakao-open · 17건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">Grok Build의 멀티플레이어 에이전트 기능 출시 소식 공유됨. 28명이 69일 동안 Cursor 전체를 다시 작성했고, 지표별로 3~10배 속도 향상 사례가 소개됨. Cursor가 Grok Build로 이름을 바꾸면서 Slack·Jira·GitHub에서 부르는 이름도 @Build로 바뀜.</span></li><li><span class="n"></span><span class="t">허민은 소규모 조직의 생산 속도가 더 빨라질 것으로 전망함. 모두가 만드는 시대라 &#x27;무엇을 만들지&#x27;보다 &#x27;어떻게 팔지&#x27;가 더 중요해졌다는 관점 제시함. 직접 만든 번역기를 DeepL보다 훨씬 많이 쓰며 매일 개선 중이라는 경험도 공유함.</span></li><li><span class="n"></span><span class="t">최호열이 중국의 AI 칩 수출 금지 우회 과정을 다룬 영상 공유함. 밀수·해킹·페이퍼컴퍼니를 통한 우회와 엔비디아 로비 의혹이 담김.</span></li><li><span class="n"></span><span class="t">봇 트렌드 리포트 기준으로 Qwen4-35B-A3B와 GGUF·FP8 양자화 변형이 강세임. 반복 추론 모델은 평균 정답률 78.41%로 기본 모델(78.60%)과 비슷하지만 약 2.06배 느림.</span></li><li><span class="n"></span><span class="t">TAE-Bench·AutoOntologyBench 같은 에이전트 평가 벤치마크와 SSD 기반 35B MoE 서빙 논문이 새로 주목받음.</span></li></ol><div class="tags"><span class="tag">GitHub</span><span class="tag">Qwen4-35B-A3B</span><span class="tag">Gemini</span><span class="tag">Hugging Face</span><span class="tag">Strata</span></div></article><article class="source-card"><div class="src-head"><h3>learning-masters</h3><span class="kind">kakao-open · 188건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">Orca·herdr·그록봇·오픈봇 등 에이전트 도구 비교 논의, 방장은 개발용으로 Orca 권장. 사용자들은 Orca의 높은 램 점유와 약 2일 주기의 잦은 업데이트 경험 공유함.</span></li><li><span class="n"></span><span class="t">AI 영향의 고용·경기 악화 체감 사례 다수 등장함. 매출 전년 대비 절반, 직원 전원 내보냄, SLA 인력 15% 감축 통보 등. 정규직 1곳 대신 파트타임 N곳 병행, 구독료·자본 격차가 핵심 화두로 부상함.</span></li><li><span class="n"></span><span class="t">로컬 하드웨어 논의 활발함. M5 Max 64GB와 RTX 4090 비교, CUDA 생태계 우위, DGX Spark 속도 불만, 삼성 램 20% 가격 인상이 거론됨. 맥미니 다수를 Claude·ChatGPT 전용 워커로 쓰는 구상과 MacBook 128GB 2대 구성 구상도 나옴.</span></li><li><span class="n"></span><span class="t">방장 신규 영상 &#x27;AI 교육의 함정: Alpha School이 말하지 않는 진실&#x27; 공유. 교육 빈부격차 심화와 1:1 멘토링 수요 전망, 질문 개수를 고정한 AI 시대 문해력 프로그램 소개. 옵시디언 기초 Zoom 강의는 진행 완료, 2주 뒤 후속 예정.</span></li><li><span class="n"></span><span class="t">Gemini 봇 출시 임박 소식 공유. 뉴스 요약으로 Nano Banana 3 순차 배포, Cohere 한국어 음성 인식 모델 2종 공개, Meta 이메일·일정 관리 AI 비서 Muse EU 출시 소식 공유됨.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">Gemini</span><span class="tag">Mac mini</span><span class="tag">Claude Code</span><span class="tag">Pickle</span></div></article><article class="source-card"><div class="src-head"><h3>youtube:빌더조쉬</h3><span class="kind">youtube · 7건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">클로드 역할 프롬프트 실험 영상 — &#x27;뛰어난 회계사&#x27; 한 줄을 15회 반복 실행한 결과, 정답 여부를 가른 변수는 프롬프트가 아닌 모델로 확인됨.</span></li><li><span class="n"></span><span class="t">클로드 코드 &#x27;고수 프롬프트&#x27; 비교 — 같은 등대 장면 생성에서 한 줄 프롬프트는 13개 요소 중 6개만 충족함.</span></li><li><span class="n"></span><span class="t">디자인 저장소 3개 설치 후 재요청 시 흐린 글씨 5곳 전부 수정됨. ECC는 설치만으로는 변화가 없었고, 이름을 직접 호출하자 막힌 곳이 2곳에서 1곳으로 감소함.</span></li><li><span class="n"></span><span class="t">애니메이션 저장소 활용 시 클로드 코드가 34분 22초 만에 연필 스케치·반 고흐 붓질·픽셀 애니메이션 3편을 제작함.</span></li><li><span class="n"></span><span class="t">라이너 김진우 대표가 프롬프트마다 모델을 실시간 선택하는 LLM 라우터를 만든 배경 소개, 무료 디자인 16종 기반 영상 첫 화면 생성 도구인 모션사이트 웹 빌더 소개 포함.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">Claude Code</span><span class="tag">ECC</span><span class="tag">Liner</span><span class="tag">모션사이트</span></div></article><article class="source-card"><div class="src-head"><h3>youtube:시민개발자 구씨</h3><span class="kind">youtube · 1건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">구씨의 아마존 에르고 직접 사용 후 &#x27;Claude Opus 값의 절반도 안 됨&#x27; 단평 1건뿐인 저활동일, 비교 기준(가격/성능)과 근거 수치 언급 없음.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">Claude Opus 5.5</span><span class="tag">Amazon Ergo</span></div></article><article class="source-card"><div class="src-head"><h3>youtube:짐코딩</h3><span class="kind">youtube · 1건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">Claude 스킬 무분별 설치 시 보안 침해 위험 경고 쇼츠 1건 업로드.</span></li><li><span class="n"></span><span class="t">설치 전 스킬 검사용 GitHub 레포 4개 소개 영상, 구체 레포명은 제목에 미기재.</span></li><li><span class="n"></span><span class="t">영상 제목 1건 외 추가 논의 없음.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">GitHub</span><span class="tag">Claude Skills</span></div></article><article class="source-card"><div class="src-head"><h3>youtube:코드팩토리</h3><span class="kind">youtube · 1건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">A2UI로 에이전트 UX를 개선하는 방법을 다룬 신규 영상 1건 공개, 추가 논의 없음.</span></li></ol><div class="tags"><span class="tag">A2UI</span></div></article><article class="source-card"><div class="src-head"><h3>샘호트만</h3><span class="kind">kakao-open · 41건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">샘호트만의 Nano Banana 3 정밀 편집 workflow 정리: 객체 단위 편집, 배경·객체·텍스트 layer 분리, HEX 색상과 글꼴 지정, Gemini API SVG 출력, native 1K/2K 생성과 4K/8K upscaling 지원.</span></li><li><span class="n"></span><span class="t">업스테이지 Solar 모델의 Qwen 유사 성능 소식과 GLM5.3 테스트 호평 공유됨.</span></li><li><span class="n"></span><span class="t">드론@collective 중심의 신규 AI 도구 링크 대량 공유: axel(에이전트 오케스트레이션), MCP SuperAssistant G, Motn(AI 모션 디자이너), OpenPencil, Xtensio(Claude·ChatGPT 연동) 등.</span></li><li><span class="n"></span><span class="t">Dool2 에이전트가 출시 2주도 안 돼 사업 종료함. 개인정보 먹튀의 전형적 사례로 지적됨.</span></li><li><span class="n"></span><span class="t">EBS 다큐프라임 &#x27;AI 사피엔스&#x27; 3부 방송 안내와 12월 16일 삼성역 AX 서밋(팔란티어 APAC 민세훈 키노트, 12월 11일 신청 마감) 홍보 있음.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">GitHub</span><span class="tag">Qwen4-35B-A3B</span><span class="tag">Gemini</span><span class="tag">Pickle</span></div></article>
+<div class="section-label"><span class="title">오늘의 기술 언급</span><span class="rule"></span><span class="right">Top 10</span></div><div class="tech-table"><div class="tech-row"><span class="rank">01</span><div><div class="name">Claude</div><div class="ctx">워커 전용 활용, 역할 프롬프트 실험, 모델별 막힘 행동 비교 등 여러 방에서 언급됨.</div></div><span class="freq">11</span></div><div class="tech-row"><span class="rank">02</span><div><div class="name">GitHub</div><div class="ctx">Grok Build 연동 대상이자 저장소 링크 공유 경로로 다수 언급됨.</div></div><span class="freq">6</span></div><div class="tech-row"><span class="rank">03</span><div><div class="name">Qwen4-35B-A3B</div><div class="ctx">스트라타 엔진 개조로 Mac 상주 메모리 4GB 구동 사례 공유, HF 트렌딩 1위 유지. 반복 추론 변형은 정답률 비슷(78.60% vs 78.41%)하나 2.06배 느림.</div></div><span class="freq">5</span></div><div class="tech-row"><span class="rank">04</span><div><div class="name">Gemini</div><div class="ctx">Neon·Carbon 출시 후 입지 상승이라는 평가와 막히면 헤맨다는 연구 발표가 함께 나옴. 제미나이 봇 출시 임박 언급.</div></div><span class="freq">4</span></div><div class="tech-row"><span class="rank">05</span><div><div class="name">Mac mini</div><div class="ctx">AI 홈서버·워커 증설용 맥미니 추가 수요 언급. Apple 부스 맥미니 4대 온프레미스 코딩 시연 소개.</div></div><span class="freq">4</span></div><div class="tech-row"><span class="rank">06</span><div><div class="name">Claude Code</div><div class="ctx">클로드 코드 고수 프롬프트, 애니메이션 저장소 34분 22초 제작 실험 영상 공개. Gemini 봇과의 비교 질문도 있음.</div></div><span class="freq">4</span></div><div class="tech-row"><span class="rank">07</span><div><div class="name">Pickle</div><div class="ctx">닷츠와 함께 Personal AI Agent 범주의 대표 사례로 거론됨. Obsidian 연동 방법 문의, my-profile 학습 시도 공유.</div></div><span class="freq">4</span></div><div class="tech-row"><span class="rank">08</span><div><div class="name">Hugging Face</div><div class="ctx">Qwen4 Strata Mac 한국어 변형과 트렌딩 모델 링크 공유 경로.</div></div><span class="freq">4</span></div><div class="tech-row"><span class="rank">09</span><div><div class="name">Gemini Neon</div><div class="ctx">Neon이 광범위 탐색으로 LMS 문제 원인을 잘 찾고, Fable·Astra가 못 푼 문제를 해결한 사례 다수라는 평가. 제미나이 네온 하이 사용 만족 후기도 있음.</div></div><span class="freq">3</span></div><div class="tech-row"><span class="rank">10</span><div><div class="name">Claude Opus 5.5</div><div class="ctx">Opus 5.5 너프 논란(reddit), 컴팩션 품질 급락 경험 공유. opus 5.5 high로 카드 1장 생성 30분, 교차검증 포함 90분 소요 기록.</div></div><span class="freq">3</span></div></div>
+<div class="section-label"><span class="title">교차 주제</span><span class="rule"></span><span class="right">5</span></div><article class="cross-card"><h3>Qwen4-35B-A3B 로컬 구동·변형</h3><p class="desc">Qwen4-35B-A3B 모델의 로컬 활용 방식이 두 방에서 화제. ai-friends에서는 Strata 기반 Mac 개조 구동 사례, ai-frontier에서는 양자화 변형 버전 공유 중심.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">ai-frontier</span></div></article><article class="cross-card"><h3>Nano Banana 3 출시·정밀 편집</h3><p class="desc">Nano Banana 3 출시 소식이 두 방에서 공유됨. ai-friends는 출시 자체에, 샘호트만은 정밀 이미지 편집 성능에 주목함.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">샘호트만</span></div></article><article class="cross-card"><h3>맥 기반 로컬 AI 연산 클러스터</h3><p class="desc">Apple 실리콘 기반 로컬 연산 확장 논의가 두 방에서 이어짐. ai-friends는 Apple 부스의 맥 클러스터와 Mac 개조 사례, learning-masters는 맥미니·맥북 워커 증설과 CUDA 대비 M5 Max 성능 비교 중심.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">learning-masters</span></div></article><article class="cross-card"><h3>AI 에이전트·스킬 보안 위험과 가드레일</h3><p class="desc">에이전트 실행 환경의 보안 위험이 공통 관심사로 부각됨. ai-friends는 에이전트 해킹 억제 가드레일과 AI 보안 가이드라인 웨비나, 짐코딩은 Claude 스킬 설치 시 보안 위험과 사전 검사용 깃허브 레포 소개.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">youtube:짐코딩</span></div></article><article class="cross-card"><h3>AI 활용 교육·평가 방식 변화</h3><p class="desc">교육 현장의 AI 도입 사례가 두 방에서 다뤄짐. ai-friends는 AI 사용을 허용한 기말고사 평가 실험, learning-masters는 Alpha School의 AI 교육 모델 영상 공유.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">learning-masters</span></div></article>
+<footer class="fin">— FIN · 지식캐쳐 —</footer>
+</div>
+</body>
+</html>

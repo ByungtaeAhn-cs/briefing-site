@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>오늘의 지식캐쳐 — 2026-12-17</title>
+<style>
+/* ── Light default (Arctic Minimal Premium) ── */
+:root {
+  --bg: #FAFBFC;
+  --panel: #FFFFFF;
+  --panel-2: #F3F5F9;
+  --panel-3: #EEF1F6;
+  --line: #E6E9F0;
+  --line-strong: #D1D6E0;
+  --text: #1A1D26;
+  --text-dim: #363B48;
+  --text-mute: #525866;
+  --text-faint: #7B8293;
+  --accent: #4F46E5;
+  --accent-ink: #3730A3;
+  --accent-tint: #EEF0FE;
+  --warn: #B45309;
+  --warn-tint: rgba(180, 83, 9, 0.08);
+  color-scheme: light;
+}
+
+/* ── Dark opt-in (Dark Editorial Premium) ── */
+[data-theme="dark"] {
+  --bg: #0A0E1A;
+  --panel: #0F1424;
+  --panel-2: #151B2E;
+  --panel-3: #1A2138;
+  --line: #20273B;
+  --line-strong: #2C354D;
+  --text: #E8E6DF;
+  --text-dim: #C8C7C0;
+  --text-mute: #A8AEC1;
+  --text-faint: #7E869C;
+  --accent: #818CF8;
+  --accent-ink: #C7D2FE;
+  --accent-tint: #1E2145;
+  --warn: #F59E0B;
+  --warn-tint: rgba(245, 158, 11, 0.10);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 18px 64px;
+}
+a { color: var(--accent); }
+.eyebrow {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-mute);
+}
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 40px 0 18px;
+}
+.section-label .title {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text);
+}
+.section-label .rule {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.section-label .right {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+/* Header masthead */
+header.masthead {
+  padding-bottom: 18px;
+  border-bottom: 2px solid var(--line-strong);
+}
+header.masthead .meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+header.masthead h1 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  margin: 0;
+  color: var(--text);
+}
+header.masthead h1 .sub {
+  font-weight: 400;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--text-mute);
+}
+header.masthead .submeta {
+  margin-top: 10px;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  color: var(--text-mute);
+}
+header.masthead .coverage {
+  margin-top: 6px;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  color: var(--accent-ink);
+}
+
+/* Degraded banner (amber) */
+.banner-warn {
+  margin: 16px 0 0;
+  padding: 14px 16px;
+  border: 1px solid var(--warn);
+  border-radius: 8px;
+  background: var(--warn-tint);
+  color: var(--warn);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.banner-warn strong { font-weight: 700; }
+
+/* LEAD card */
+.lead {
+  border-left: 4px solid var(--accent);
+  background: var(--panel-2);
+  padding: 22px 20px;
+  border-radius: 0 8px 8px 0;
+}
+.lead .src {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--text-mute);
+  margin-bottom: 10px;
+}
+.lead h2 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.22;
+  margin: 0;
+  color: var(--text);
+}
+.lead .lede {
+  margin-top: 14px;
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  line-height: 1.66;
+  color: var(--text-dim);
+}
+.lead .why {
+  margin-top: 14px;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--text-mute);
+}
+
+/* ALSO NOTABLE cards */
+.notable-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.notable-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 18px 16px;
+}
+.notable-card .src {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10.5px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 8px;
+}
+.notable-card h3 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  line-height: 1.3;
+  margin: 0;
+  color: var(--text);
+}
+.notable-card .lede {
+  margin-top: 10px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-dim);
+}
+
+/* VIP cards */
+.vip-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.vip-card .vip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  padding: 12px 18px;
+  border-bottom: 1px solid var(--line);
+  background: var(--panel-2);
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-mute);
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+.vip-card .vip-body { padding: 20px 18px; }
+.vip-card .vip-sender {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 14px;
+}
+.vip-card .story {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--text-dim);
+}
+.vip-card .story h3 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  line-height: 1.25;
+  color: var(--text);
+  margin: 0 0 12px;
+}
+.vip-card .story p { margin: 0 0 12px; }
+.vip-card .story blockquote {
+  margin: 0 0 12px;
+  padding-left: 16px;
+  border-left: 2px solid var(--line-strong);
+  color: var(--text);
+  font-style: italic;
+}
+.vip-card .muted {
+  color: var(--text-mute);
+  font-size: 13px;
+  font-style: italic;
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+}
+
+/* VIP source-messages accordion (원문 보기) */
+.vip-originals {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.vip-originals summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-3);
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--text-dim);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  list-style: none;
+}
+.vip-originals summary::-webkit-details-marker { display: none; }
+.vip-originals summary::marker { display: none; }
+.vip-originals summary .count { color: var(--text-faint); margin-left: 2px; }
+.vip-bubble-list {
+  margin-top: 12px;
+  padding: 6px 14px;
+  background: var(--panel-3);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  list-style: none;
+}
+.vip-bubble-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  align-items: flex-start;
+}
+.vip-bubble-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 14px;
+  flex-shrink: 0;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-dim);
+}
+.vip-bubble-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 4px;
+  flex-wrap: wrap;
+}
+.vip-bubble-speaker {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-dim);
+}
+.vip-bubble-ts {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+}
+.vip-bubble-text {
+  display: inline-block;
+  max-width: 100%;
+  padding: 8px 12px;
+  border-radius: 2px 10px 10px 10px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* Source summary cards */
+.source-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.source-card .src-head {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--line);
+}
+.source-card .src-head h3 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--text);
+  margin: 0;
+}
+.source-card .src-head .kind {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10.5px;
+  color: var(--text-mute);
+  letter-spacing: 0.4px;
+}
+.source-card ol.three-line {
+  margin: 0;
+  padding: 12px 16px 6px;
+  list-style: none;
+  counter-reset: tl;
+}
+.source-card ol.three-line li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 8px;
+  padding: 7px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.source-card ol.three-line li:last-child { border-bottom: none; }
+.source-card ol.three-line li .n {
+  counter-increment: tl;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 10px;
+  color: var(--text-faint);
+  padding-top: 4px;
+}
+.source-card ol.three-line li .n::before {
+  content: counter(tl, decimal-leading-zero);
+}
+.source-card ol.three-line li .t {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text);
+}
+.source-card .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px 16px 14px;
+}
+.source-card .tags .tag {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  color: var(--accent-ink);
+  padding: 3px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  background: var(--accent-tint);
+}
+
+/* Tech mentions table */
+.tech-table {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.tech-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 56px;
+  gap: 10px;
+  align-items: baseline;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+}
+.tech-row:last-child { border-bottom: none; }
+.tech-row .rank {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.tech-row .name {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+.tech-row .ctx {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-dim);
+  margin-top: 3px;
+}
+.tech-row .freq {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  color: var(--text-mute);
+  text-align: right;
+}
+
+/* Cross topic cards */
+.cross-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 18px;
+  margin-bottom: 12px;
+}
+.cross-card h3 {
+  font-family: 'Apple SD Gothic Neo', 'Nanum Myeongjo', 'Noto Serif KR', Georgia, 'Times New Roman', serif;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+.cross-card .desc {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-dim);
+  margin: 0 0 12px;
+}
+.cross-card .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.cross-card .chip {
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-dim);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+footer.fin {
+  margin-top: 48px;
+  text-align: center;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+/* Theme toggle button — top-right of masthead */
+.theme-toggle {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: var(--panel-2);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 6px 11px;
+  font-family: 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  font-size: 12px;
+  color: var(--text-mute);
+  cursor: pointer;
+  line-height: 1;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background 0.15s, color 0.15s;
+}
+.theme-toggle:hover {
+  background: var(--panel-3);
+  color: var(--text);
+}
+</style>
+<script>(function(){
+  var LS_KEY='briefing-theme';
+  var html=document.documentElement;
+  var saved=localStorage.getItem(LS_KEY);
+  if(saved==='dark'){html.dataset.theme='dark';}
+  function _sync(btn){
+    var dark=html.dataset.theme==='dark';
+    btn.textContent=dark?'☀️ 라이트':'🌙 다크';
+    btn.title=dark?'라이트 모드로 전환':'다크 모드로 전환';
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var btn=document.getElementById('theme-toggle');
+    if(!btn)return;
+    _sync(btn);
+    btn.addEventListener('click',function(){
+      var dark=html.dataset.theme==='dark';
+      if(dark){delete html.dataset.theme;}else{html.dataset.theme='dark';}
+      localStorage.setItem(LS_KEY,html.dataset.theme||'light');
+      _sync(btn);
+    });
+  });
+}());</script>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead"><button id="theme-toggle" class="theme-toggle" type="button">🌙 다크</button><div class="meta"><span class="eyebrow">Vol. 9 · 2026. 12. 17</span><span class="rule" style="flex:1;height:1px;background:var(--line)"></span><span class="eyebrow">9 sources · 608 signals · 5 VIPs</span></div><h1>오늘의 지식캐쳐 <span class="sub">Daily Brief</span></h1><div class="submeta">생성 2026-12-17 05:18:43.933668+00:00 · opus</div><div class="coverage">12.15 ~ 12.17 통합 브리핑(3일)</div></header>
+<div class="section-label"><span class="title">오늘의 LEAD</span><span class="rule"></span><span class="right">system-ranked</span></div><div class="lead"><div class="src">ai-frontier 외 4개 · importance 0.90</div><h2>ChatGPT Skydive 출시, OSWorld 작업 11분→2분 단축으로 5개 방 동시 화제</h2><p class="lede">OpenAI ChatGPT macOS 데스크톱 앱에 신규 Computer Use 기능 Skydive 출시. 화면 실시간 인식과 음성 지시 기반으로 반응 속도 최대 26배, OSWorld 작업 시간 약 11분→2분 단축 수치 언급되며 허민 극찬 이어짐. 샘호트만 방에서는 FreeFall·OpenSky·OpenDive 등 오픈소스 대안 6종 공유됨.</p><p class="why">WHY · VIP 극찬 + 5개 방 교차 + 구체 벤치마크 수치</p></div>
+<div class="section-label"><span class="title">ALSO NOTABLE</span><span class="rule"></span><span class="right">4</span></div><div class="notable-grid"><div class="notable-card"><div class="src">ai-friends 외 4개</div><h3>정부 &#x27;모두의 AI&#x27; 공개 직후 접속 장애·연동 실패 속출, 5개 방에서 비판 확산</h3><p class="lede">에이닷·톡톡박사·이음 기반 정부 &#x27;모두의 AI&#x27; 공개 직후 접속 장애, 대화목록 연동 실패, 기차표 예매 불가 사례 잇따라 공유됨. 생활밀착형 서비스 치중과 &#x27;해외 유료 AI 90% 성능&#x27; 주장에 대한 비판 다수이며 허민 혹평도 더해짐. 유용균은 별도 시험 사용 계획 밝힘.</p></div><div class="notable-card"><div class="src">ai-friends</div><h3>KIST 이제현, GPT-6.3 리팩터링 투입 체감 공유와 AI Co-Scientist Challenge 공지</h3><p class="lede">본인 코드 리팩터링에 GPT-6.3 투입 중 체감 공유. 같은 날 주관기관 KIST 소속으로 AI Co-Scientist Challenge 공지. 시민개발자 구씨 채널에서도 GPT-6.3 아스트라 출시 영상과 Higgsfield 연동 시험 공개되며 4개 방의 성능 체감 화제로 이어짐.</p></div><div class="notable-card"><div class="src">샘호트만</div><h3>샘호트만, Claude 사용량 절감법과 멈추지 않는 persistent agent 설계 공유</h3><p class="lede">LinkedIn 글 2건 공유, 하나는 Claude 사용량 관리법, 다른 하나는 멈추지 않는 agent(persistent agent) 설계. Claude는 6개 방 13회 언급으로 오늘 최다 빈도 기술이며, AI 사용량·토큰 한도 관리 주제도 3개 방에서 교차됨.</p></div><div class="notable-card"><div class="src">learning-masters</div><h3>김문정, SaaS 구독 모델 비관론 속 &#x27;에이전트 증강 도구&#x27;에 베팅</h3><p class="lede">SaaS 구독 모델에 대한 비관론 제기, 사람용 도구보다 에이전트 증강 도구 쪽 베팅 입장. 메타 뮤즈 국내 출시 나흘 만에 하루 46만 명 이용, 트래픽 폭증 여파로 뮤즈·스레드·인스타 일시 먹통 상태 발생. 논의는 데이터센터·AI 인프라 부족 문제로 확장됨.</p></div></div>
+<div class="section-label"><span class="title">VIP 다이제스트</span><span class="rule"></span><span class="right">6</span></div><article class="vip-card"><div class="vip-meta">VIP 01 · ai-friends · 12건 발언</div><div class="vip-body"><div class="vip-sender">KIST 이제현</div><div class="story"><h3>KIST 이제현, GPT-6.3 리팩터링 체감과 AI Co-Scientist Challenge 공지</h3><p>본인 코드 리팩터링에 **GPT-6.3** 투입 중 체감 공유. 같은 날 주관기관 KIST 소속으로 **AI Co-Scientist Challenge Korea 2027** 사전설명회 공지 전파.</p><p>GPT-6.3 평가의 핵심은 모델 단독 작업량이 아니라 사용자가 미리 갖춰둔 자원을 끌어다 쓰는 능력. 대회는 과기정통부 주최, 국가과학기술연구회·KIST 주관이며 사전설명회는 12월 17일(목) 14:00 YouTube 라이브 진행.<br>- Track 1: 기반바이오·반도체·산업공학·소재·수학·신약 6대 분야 지정주제<br>- Track 2: 과학기술 R&amp;D용 도메인 특화 AI Agent 개발 자유주제</p><blockquote>지금 GPT-6.3 한테 제가 만들던 코드 리팩터링 시키고 있는데 뭔가 어나더 레벨을 보는 느낌이 듭니다.</blockquote><blockquote>그냥 자기가 열심히 하는 것 말고도 제가 갖춰놓은 자원들을 잘 가져다 쓰는 느낌이랄까요.</blockquote><p>에이전트형 코딩에서 모델 평가 기준이 &#x27;혼자 하는 작업&#x27;에서 &#x27;주어진 환경 활용&#x27;으로 옮겨가는 현장 신호. Track 2는 도메인 특화 에이전트 경험 보유 시 참가 검토 가치 있음.</p></div><details class="vip-originals"><summary>원문 보기 <span class="count">(12건)</span></summary><ol class="vip-bubble-list" aria-label="KIST 이제현 원문 메시지"><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-14T20:54:00">12/14 20:54</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">숨은 영웅이 여기에!</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-14T21:16:00">12/14 21:16</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">집에 들어왔네요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-14T21:16:00">12/14 21:16</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">오다가 든 생각인데, AI한테 말본새를 좀 배워야겠다 싶은...</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-14T21:16:00">12/14 21:16</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">어쩜 이렇게 입에 발린 말을 잘할까요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-14T21:16:00">12/14 21:16</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">아부와 칭찬은 구체성에 차이가 있다고 하는데 아주 예도 잘들어 그냥</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-14T21:54:00">12/14 21:54</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">배우신분!</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-14T22:01:00">12/14 22:01</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">지금 GPT-6.3 한테 제가 만들던 코드 리팩터링 시키고 있는데 뭔가 어나더 레벨을 보는 느낌이 듭니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-14T22:01:00">12/14 22:01</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">그냥 자기가 열심히 하는 것 말고도 제가 갖춰놓은 자원들을 잘 가져다 쓰는 느낌이랄까요.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-15T17:26:00">12/15 17:26</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">저도 잘 걸립니다. 4.6으로 떨어져요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-15T18:38:00">12/15 18:38</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">「AI Co-Scientist Challenge Korea 2027」 참가를 희망하시는 분들을 위해 아래와 같이 사전설명회를 개최하오니, 관심 있는 분들의 많은 참여를 부탁드립니다.
+
+□ 사전설명회 개요
+○ 일시: 2026. 12. 17.(목) 14:00 ~ 15:00
+○ 방식: YouTube 라이브(링크: https://www.youtube.com/watch?v=CUQibKf79AA)
+○ 대상: 「AI Co-Scientist Challenge Korea 2027」 참가를 희망하거나 관심 있는 누구나
+○ 주요 내용
+- 대회 개요 및 추진 일정
+- 트랙 소개
+- 참가 자격 및 신청 방법
+- 질의응답
+
+□ 경진대회 개요
+○ 참여기관: (주최) 과기정통부 / (주관) 국가과학기술연구회, 한국과학기술연구원 / (후원) 한국연구재단, 한국과학기술정보연구원, LG AI연구원 SK텔레콤, 업스테이지
+○ 목적: AI를 활용한 과학연구 우수성과를 발굴하고, 과학기술 문제해결과 연구자–AI 전문가 간 협업을 통해 AI 활용 연구문화를 연구 현장에 확산
+○ 주제: AI 활용 과학기술 연구 (2개 트랙으로 구성)
+- Track 1: AI 활용 과학기술 문제해결 (지정주제) - 기반바이오, 반도체, 산업공학, 소재, 수학, 신약 (6대 분야)
+* 링크: https://aifactory.space/ko/competitions/9332 
+- Track 2: 과학기술 연구개발을 위한 도메인 특화 AI Agent 개발 (자유주제)
+* 링크: https://aifactory.space/ko/competitions/9333</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-15T18:38:00">12/15 18:38</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">많관부! 입니다!</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="KIST 이제현">K</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">KIST 이제현</span><time class="vip-bubble-ts" datetime="2026-12-17T13:58:00">12/17 13:58</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">잠시 후 2시부터 사전설명회가 진행됩니다!
+
+https://www.youtube.com/live/CUQibKf79AA?si=h9fd4HOdZQ1gNSeE
+
+.</div></div></li></ol></details></div></article><article class="vip-card"><div class="vip-meta">VIP 02 · ai-friends · 2건 발언</div><div class="vip-body"><div class="vip-sender">원자력연구원 유용균</div><div class="story"><h3>원자력연구원 유용균, 코딩 지속 의지와 &#x27;모두의 AI&#x27; 탐색</h3><p>코딩을 접었느냐는 대화 흐름에 대한 답변으로 근황 공유.</p><p>코딩과 에이전트 개발을 떼어낼 수 없는 관계로 보고 코딩 지속 입장 표명. 별도로 **모두의 AI** 시험 사용 계획을 밝히며 관련 링크 정리 자료 요청.</p><blockquote>안접었습니다 ㅎㅎ 코딩접으면 에이전트 접는 다는 이야기라 ㅎㅎ</blockquote><p>에이전트를 만드는 실무자에게 직접 코딩 역량이 여전히 전제 조건이라는 관점 재확인. 모두의 AI 링크 정리 자료 존재 여부는 후속 대화에서 확인할 대상.</p></div><details class="vip-originals"><summary>원문 보기 <span class="count">(2건)</span></summary><ol class="vip-bubble-list" aria-label="원자력연구원 유용균 원문 메시지"><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="원자력연구원 유용균">원</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">원자력연구원 유용균</span><time class="vip-bubble-ts" datetime="2026-12-15T09:02:00">12/15 09:02</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">안접었습니다 ㅎㅎ 코딩접으면 에이전트 접는 다는 이야기라 ㅎㅎ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="원자력연구원 유용균">원</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">원자력연구원 유용균</span><time class="vip-bubble-ts" datetime="2026-12-15T15:05:00">12/15 15:05</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">모두의 AI... 써보려고 하는데 링크 정리해둔 곳 있을까요? </div></div></li></ol></details></div></article><article class="vip-card"><div class="vip-meta">VIP 03 · ai-frontier · 19건 발언</div><div class="vip-body"><div class="vip-sender">허민</div><div class="story"><h3>허민, ChatGPT Skydive 극찬과 &#x27;모두의 AI&#x27; 혹평</h3><p>OpenAI의 맥OS ChatGPT 데스크톱 앱 신규 Computer Use 기능 **ChatGPT Skydive** 출시 소식과 국산 **&#x27;모두의 AI&#x27;** 리뷰를 함께 공유. &#x27;모두의 AI&#x27; 비판 영상과 관련 게시글 조회수 6만 돌파 언급.</p><p>Skydive는 기존 스크린샷 기반 순차 클릭 방식과 달리 화면을 실시간으로 보며 마우스·키보드를 직접 조작하는 구조라는 설명과 함께 갈아타기 고민까지 제기. 반면 3개 업체 합작 &#x27;모두의 AI&#x27;는 피클봇보다 못한 수준이라는 평가, 인프라 비공개와 대기업 나눠먹기 구조를 원인으로 지목. 말미에 Nous Research의 **Hermes Agent 모바일 앱** 출시 소식 추가.</p><blockquote>이번 발표는 모든 프론티어랩들의 업데이트 발표중에 올해 가장 사용자를 열광시킬 가장 강력한 발표라고 생각됩니다.</blockquote><blockquote>AI 쫌만 사용해본사람이 써보면 바로 성능 판가름 날정도로 아주형편없고 1년은 뒤로 후퇴한 느낌입니다.</blockquote><p>Computer Use 경쟁 축이 스크린샷 순차 클릭에서 실시간 화면 조작으로 이동했다는 신호. 현재 맥OS 한정 출시라 Windows 지원 시점 추적 필요, &#x27;모두의 AI&#x27;는 실무 도구 후보에서 제외할 근거.</p></div><details class="vip-originals"><summary>원문 보기 <span class="count">(19건)</span></summary><ol class="vip-bubble-list" aria-label="허민 원문 메시지"><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-15T07:34:00">12/15 07:34</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/minheo93698092/status/2132599902266089861?a=vbItmKuNVOj-PoukwIw&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-15T07:34:00">12/15 07:34</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">OpenAI가 ‘Skydive’라는 ChatGPT 데스크톱 앱(맥OS)에 들어간 새로운 컴퓨터 사용(Computer Use) 기능을 출시했습니다.
+
+지금까지 ChatGPT에게 “이 일을 해줘”라고 하면 텍스트로 답변만 해주거나, 천천히 스크린샷을 보면서 클릭하는 수준이었는데, 이제는 말로 지시하면 AI가 당신의 화면을 실시간으로 보고 마우스·키보드를 직접 조작해서 일을 끝내는 수준으로 올라갔습니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-15T20:18:00">12/15 20:18</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">아 지금 모두의 ai 리뷰하려고 보는데....</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-15T20:18:00">12/15 20:18</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">제가 피클봇 칭찬을 안하는데....</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-15T20:18:00">12/15 20:18</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">진짜 이 3업체 합쳐서 나온게 피클봇보다 못한듯...</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-15T20:18:00">12/15 20:18</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">결국 자기들 인프라 꽁꽁싸매고 오픈 안하고 나온결과가 고작 이정도인게...</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-15T20:21:00">12/15 20:21</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">진짜 긴장감이라곤 제로네요.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-15T20:21:00">12/15 20:21</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">지금 미국 중국은 피튀기게 싸우면서 기술발전에 끝을 달리고 있는데</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-15T22:36:00">12/15 22:36</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/minheo93698092/status/2132831468397428751?a=R8MBMvniza7dMzU7S-s&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-15T22:36:00">12/15 22:36</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">기존 Computer Use와 차원이 다른 차세대 기술을 공개.ChatGPT Skydive,
+이번 발표는 모든 프론티어랩들의 업데이트 발표중에 올해 가장 사용자를 열광시킬 가장 강력한 발표라고 생각됩니다.
+
+이 내용을 영상 하나로 담아냈습니다.
+이 영상만 보셔도 ChatGPT Skydive에 대해 완벽히 이해하시게 되실겁니다.
+그리고 마지막에 분명히 저랑 비슷한 생각을 하시게 되실겁니다.
+갈아타야되는거 아니야?</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-16T07:29:00">12/16 07:29</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/minheo93698092/status/2132800520167559561</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-16T07:29:00">12/16 07:29</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">어제 이 게시글 올리고 아주 난리가 났는데...
+진짜 카카오톡도 이제 떠나야겠다는 생각이 들었습니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-16T07:31:00">12/16 07:31</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">한국이 경쟁을해서 빠르게 치고 올라가야되는데,미국 중국 엄청나게 경쟁하는동안 우리는 나라안에서 대기업 나눠먹기식으로 운영되는 현실을 보면서 말이 나오지 않았습니다.
+내놓은 서비스라고는 진짜 처참하게 형편없는 수준의 서비스를 내놓았습니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-16T07:32:00">12/16 07:32</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이건 AI를 모르는 90%에 국민들은 무료니깐 써야지
+하고 좋아하겠지만,AI사용자수 전세계 5위안에 드는 나라에서 AI 쫌만 사용해본사람이 써보면 바로 성능 판가름 날정도로 아주형편없고 1년은 뒤로 후퇴한 느낌입니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-16T08:54:00">12/16 08:54</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">아직 우리아이는 어린아이입니다.
+너그러운 양해바랍니다.
+라고 대통려님께서 말씀하셨어요.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-16T21:18:00">12/16 21:18</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">모두의 AI 깐 영상과 대통령님에게 남긴글이 조회수가 6만이 넘어가서 대통령님께 혼나는거 아닌지 심히 걱정되네요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-17T07:01:00">12/17 07:01</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/minheo93698092/status/2133033323387830596?a=ZBYzplAkwgbQ6Rdor2k&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-17T08:13:00">12/17 08:13</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/NousResearch/status/2133245112713109840?a=RclmfQePhwAjOoEpemw&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="허민">허</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">허민</span><time class="vip-bubble-ts" datetime="2026-12-17T08:13:00">12/17 08:13</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">에르메스 에이전트 모바일 앱이 나왔네요</div></div></li></ol></details></div></article><article class="vip-card"><div class="vip-meta">VIP 04 · ai-frontier · 0건 발언</div><div class="vip-body"><div class="vip-sender">네루</div><div class="muted">이 VIP는 오늘 집계된 발언이 없습니다.</div></div></article><article class="vip-card"><div class="vip-meta">VIP 05 · learning-masters · 29건 발언</div><div class="vip-body"><div class="vip-sender">김문정(배움의 달인)</div><div class="story"><h3>김문정(배움의 달인), &#x27;사람용 도구&#x27;보다 &#x27;에이전트 증강 도구&#x27;에 베팅</h3><p>주로 X 링크와 새 도구를 공유하던 흐름에서 SaaS 구독 모델에 대한 비관론 제기. Meta 계열(Threads·Instagram) 일시 장애와 AI 인프라 부족이 버블 반론 근거라는 시각도 언급.</p><p>핵심 주장은 **에이전트 증강 도구**로의 전환. 모든 에이전트가 YouTube·Instagram·X 검색은 가능하나 잘하는 것은 별개이며, 작더라도 +@ 도구가 격차를 만든다는 논지. 추천 도구는 두 가지.</p><p>- **pally**: 미국 전화번호를 발급받아 에이전트가 대신 전화하는 서비스, 현재 iPhone 전용<br>- **Acrylic**(acrylichq.com): 로컬 LLM 지원, 망분리 기관에 적합</p><blockquote>사람이 쓰는 도구는 웬만하면 만들지 마셔요…</blockquote><blockquote>웹서비스 만들어서 구독료를 받는 방식의 서비스는 사람들이 돈을 안내놓을겁니다.</blockquote><p>사람이 쓰는 웹 서비스를 만드는 1인 크리에이터에게는 제품 방향을 다시 따져볼 신호. 다음 주 화요일 20시 옵시디언 2차 세미나 예정, 별도 신청 없이 카톡으로 줌 링크 공유.</p></div><details class="vip-originals"><summary>원문 보기 <span class="count">(29건)</span></summary><ol class="vip-bubble-list" aria-label="김문정(배움의 달인) 원문 메시지"><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-14T15:40:00">12/14 15:40</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/reallygood83/status/2132364674268381240?a=HxcfmGpcLY1Wh8irSrk&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-14T15:40:00">12/14 15:40</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">뮤즈, 쓰레드, 인스타 등 메타 다 일시 먹통인듯요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-14T16:40:00">12/14 16:40</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://youtu.be/g3UJyJeRZm4?si=d-hosYgASRofycOG</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-14T16:41:00">12/14 16:41</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">새 영상입니다~^^ 유익한 콘텐츠 입니다. </div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-14T19:56:00">12/14 19:56</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/reallygood83/status/2132429509601423411?a=SO0iahasXwQ7vmBQ0j4&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T06:36:00">12/15 06:36</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">AI 인프라가 아직 모자란 것이지요… AI주식 버블이 아니란 뜻일 지도요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T07:52:00">12/15 07:52</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/reallygood83/status/2132586778012082494?a=-BMlZISWTDff52JBezA&amp;s=46</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T09:28:00">12/15 09:28</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/reallygood83/status/2132633580794953969?a=W2bx91mGshpWtjXcnxs&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T09:28:00">12/15 09:28</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이거 꼭 사용해보세요! 아이폰만 일단 됩니다. pally 라는 것인데, 내 미국전화번호가 생겨서 미국에다가 에이전트가 전화해줍니다.
+한국에서도 전화 가능한데 미국번호로 가요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T10:54:00">12/15 10:54</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">사람이 쓰는 도구는 웬만하면 만들지 마셔요…</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T10:54:00">12/15 10:54</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">사람이 도구 쓰는 시대가 아닙니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T11:01:00">12/15 11:01</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">웹서비스 만들어서 구독료를 받는 방식의 서비스는 사람들이 돈을 안내놓을겁니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T11:02:00">12/15 11:02</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">인간을 증강 시키는 유일한 방법은
+인간이 사용하는 에이전트의 능력을 증강시키는 것 같습니다.
+결국 에이전트 능력을 증강시키는 도구에 인간이 비용을 지불 할 것이라 생각합니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T11:05:00">12/15 11:05</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">모든 에이전트가 다 할 수 있습니다.
+단 잘 할 수 있는 것은 별개입니다.
+에이전트가 유튜브, 인스타, X 등등 모든 데이터를 검색할 수는 있겠지요.
+단, 더 잘 할 수 있기 위해서느 아주 작을지라도 에이전트에게 +@의 도구를 쥐어줘야 합니다. 그 한 끝이 인간의 격차를 만들게 되는 것 같습니다. 
+그러면 인간 능력을 키우기 위한 도구보다는 에이전트 능력을 극대화 하는 +@를 만드는 것이 인간의 선택을 받지 않을까? 생각이 듭니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T11:06:00">12/15 11:06</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://ai4all.kakao.com/</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T11:06:00">12/15 11:06</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">일단 주민등록증 발급은 엄청 쉬워졌네요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T11:13:00">12/15 11:13</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">카톡도 됩니다.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T11:13:00">12/15 11:13</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">뱔도 설치 필요 없어요</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T11:16:00">12/15 11:16</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이음큐브는 질문 퀄리티가 ㅎㅎㅎㅎ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T11:25:00">12/15 11:25</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/reallygood83/status/2132663187535446268?a=DqKA2fbV3SgiS3d38OQ&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T13:16:00">12/15 13:16</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">돈은 잘 벌고 있대요 ㅎㅎ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T13:31:00">12/15 13:31</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">전기를 팔아야 합니다 ㅎㅎㅎ</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-15T13:37:00">12/15 13:37</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">지난 금요일에 여기 다녀왔는데 모두의 AI를 더 좋게 만들어주실거라 믿습니다! ^^</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-16T15:17:00">12/16 15:17</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">무료강연 썸네일이 나왔네요. 아직 모집은 안하고 있습니다. </div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-16T16:27:00">12/16 16:27</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://x.com/reallygood83/status/2133101473299066923?a=KawOc1bAd0FmqeOcO1A&amp;s=20</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-16T16:27:00">12/16 16:27</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">이거 써보세요~</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-16T16:27:00">12/16 16:27</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">https://www.acrylichq.com/ko</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-16T16:28:00">12/16 16:28</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">로컬LLM 지원 되니 망분리 된 기관에서 좋을 듯 합니ㅏㄷ.</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="김문정(배움의 달인)">김</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">김문정(배움의 달인)</span><time class="vip-bubble-ts" datetime="2026-12-17T08:53:00">12/17 08:53</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">다음 주 화요일 오후 8시 옵시디언 2차 세미나 실시하겠습니다. 
+별도 신청은 받지 않고, 카톡에 줌 링크 공유해 드릴게요~</div></div></li></ol></details></div></article><article class="vip-card"><div class="vip-meta">VIP 06 · 샘호트만 · 4건 발언</div><div class="vip-body"><div class="vip-sender">샘호트만 @ai.sam_hottman</div><div class="story"><h3>샘호트만 @ai.sam_hottman, Claude 사용량 줄이기와 멈추지 않는 agent 설계</h3><p>오늘은 LinkedIn 글 2건을 공유함. 하나는 Claude 사용량 관리법, 다른 하나는 멈추지 않는 agent(persistent agent)의 runtime 설계 원칙임. 마지막에는 카톡 자동화를 하다가 계정 제재를 받은 사례를 짧게 언급함.</p><p>Claude 한도에 걸리면 구독 상향보다 **맥락과 작업 강도 축소**가 먼저라는 입장임. Research mode는 검색이 필요한 과업에만 쓰고, 한 채팅에서는 한 주제만 다루며, 긴 작업은 결정사항 요약을 새 대화로 넘기는 방식 권장. persistent agent의 골자는 세 가지임. 이벤트나 일정이 agent를 깨워 기존 thread를 재개하고, 진행 상태를 프로세스 밖에 저장하며, memory를 정기적으로 정리함. 도구 권한·비용 한도·감사 기록은 prompt가 아닌 **runtime에서 통제**하는 원칙.</p><blockquote>요새 카톡자동화 하시는 분들 많은데 주변에 몇몇 유배지 다녀오시는 분들이 많더군요.. &gt; 레퍼런스 디깅부터 하시지용</blockquote><p>카톡 자동화로 파이프라인을 돌리는 독자에게 **계정 이용제한 리스크**를 직접 알리는 경고임. 상태 외부 저장과 runtime 통제 원칙도 스케줄 실행 구조를 점검하는 기준으로 쓸 만함.</p></div><details class="vip-originals"><summary>원문 보기 <span class="count">(4건)</span></summary><ol class="vip-bubble-list" aria-label="샘호트만 @ai.sam_hottman 원문 메시지"><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="샘호트만 @ai.sam_hottman">샘</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">샘호트만 @ai.sam_hottman</span><time class="vip-bubble-ts" datetime="2026-12-15T11:24:00">12/15 11:24</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">[Claude 사용량 관리, 먼저 줄일 맥락과 작업 강도]
+
+1. 사용량 한도 대응은 구독 상향보다 각 요청의 작업 강도와 누적 대화 맥락을 줄이는 데서 시작
+2. Research mode는 시장 조사처럼 검색이 필요한 과업에만 쓰고, 간단한 질문은 긴 페이지 읽기를 생략
+3. 한 채팅은 한 주제로 제한하고, 긴 작업은 완료 조건을 명시하거나 결정사항 요약을 새 대화에 넘김
+4. 대형 파일 전체·미사용 connector·상위 모델을 기본값으로 두지 말고, 필요한 자료와 모델만 골라 쓰는 방식
+
+https://www.linkedin.com/feed/update/urn:li:share:7538120874835628032</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="샘호트만 @ai.sam_hottman">샘</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">샘호트만 @ai.sam_hottman</span><time class="vip-bubble-ts" datetime="2026-12-15T11:24:00">12/15 11:24</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">[멈추지 않는 agent는 prompt보다 runtime 설계가 핵심]
+
+1. 한 번 실행하고 끝나는 작업형 agent와 달리, persistent agent는 목표 지표를 추적하며 다음 실행까지 이어지는 구조
+2. Slack·Salesforce 이벤트나 일정이 agent를 깨우고, 새 대화 대신 기존 thread를 재개해 앞선 상태와 결과를 활용
+3. 진행 상태를 프로세스 밖에 저장하면 worker 장애 뒤에도 재개 가능하고, 사람 승인을 기다리는 동안 compute를 점유하지 않도록 설계 가능
+4. 초안 수정과 실행 결과는 memory에 반영하되, 정기적으로 오래되거나 모순된 항목을 걷어내야 누적 오염 방지
+5. 도구 권한·승인·비용 한도·감사 기록은 prompt 밖 runtime에서 통제하고, 목표·지표·일정 하나부터 시작
+
+https://www.linkedin.com/feed/update/urn:li:share:7538229056459190272</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="샘호트만 @ai.sam_hottman">샘</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">샘호트만 @ai.sam_hottman</span><time class="vip-bubble-ts" datetime="2026-12-15T17:43:00">12/15 17:43</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">요새 카톡자동화 하시는 분들 많은데 주변에 몇몇 유배지 다녀오시는 분들이 많더군요..</div></div></li><li class="vip-bubble-item"><div class="vip-bubble-avatar" title="샘호트만 @ai.sam_hottman">샘</div><div style='flex:1;min-width:0'><div class="vip-bubble-meta"><span class="vip-bubble-speaker">샘호트만 @ai.sam_hottman</span><time class="vip-bubble-ts" datetime="2026-12-16T13:38:00">12/16 13:38</time></div><div class="vip-bubble-text" style="background:var(--panel-2);border:1px solid var(--line);">레퍼런스 디깅부터 하시지용</div></div></li></ol></details></div></article>
+<div class="section-label"><span class="title">소스별 요약</span><span class="rule"></span><span class="right">9</span></div><article class="source-card"><div class="src-head"><h3>ai-friends</h3><span class="kind">kakao-open · 258건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">정부 &#x27;모두의 AI&#x27;(에이닷·톡톡박사·이음) 공개 직후 접속 장애, 대화목록 연동 실패, 기차표 예매 불가 사례가 잇따라 공유됨. 생활밀착형 서비스 치중과 &#x27;해외 유료 AI 90% 성능&#x27; 주장에 대한 비판도 다수임.</span></li><li><span class="n"></span><span class="t">코딩 모델 비교에서 Astra 6.3이 Fable 5.2와 성능은 비슷하고 가격은 훨씬 저렴하다는 평가가 우세함. ornith-1.5-9B용 스킬·하네스 제작 벤치에서는 Astra 6.3이 99.52점으로 1위, Astra 6.2가 92.05점으로 최하위를 기록함.</span></li><li><span class="n"></span><span class="t">Qwen3.8-flash-next에 persistent 모드로 관리감독을 맡겨 ornith-1.5-9B의 hwpx 행정문서 점수를 Astra 6.2·Neon보다 높게 끌어올린 실험이 보고됨.</span></li><li><span class="n"></span><span class="t">OpenAI Skydive가 출시되고 ChatGPT 워크·챗 사용량이 통합되면서 사용량이 리셋됨. Skydive는 읽기 중심 추론 작업에서 Astra급 성능과 빠른 처리 속도로 호평받았으나, 주간 할당량을 빠르게 소진한다는 지적도 있음.</span></li><li><span class="n"></span><span class="t">Claude Opus 5.5의 안전필터 거절이 잦아 Opus 5·4.6으로 모델을 낮춰 우회한 사례가 공유됨. Opus 5.5급으로 소개된 DeepSeek-v4.1-Flash-1214의 오픈소스 공개(MLX 최소 버전 292GiB)도 화제임.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">모두의 AI</span><span class="tag">ChatGPT</span><span class="tag">GPT-6.3 Astra</span><span class="tag">KakaoTalk</span></div></article><article class="source-card"><div class="src-head"><h3>ai-frontier</h3><span class="kind">kakao-open · 41건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">OpenAI ChatGPT macOS 데스크톱 앱의 신규 Computer Use 기능 &#x27;Skydive&#x27; 출시 공유, 화면 실시간 인식·음성 지시 기반으로 반응 속도 최대 26배, OSWorld 작업 시간 약 11분→2분 단축 수치 언급됨.</span></li><li><span class="n"></span><span class="t">정부 2,500억 원 투입 &#x27;모두의 AI&#x27; 출시 직후 성능 혹평 집중, 피클봇보다 못하다는 평가와 대기업 나눠먹기식 폐쇄 개발 비판 제기됨.</span></li><li><span class="n"></span><span class="t">예산 중 약 1,700억 원이 GPU 비용인 점 근거로 성능·이용량·만족도 공개와 민간 서비스와 동일한 API 경쟁 조건 보장 요구 제기됨.</span></li><li><span class="n"></span><span class="t">Nous Research의 Hermes Mobile(iOS·Android) 앱 및 Hermes Agent 1.0 출시 소식 공유됨.</span></li><li><span class="n"></span><span class="t">HF 트렌딩 상위권에 DeepSeek-V4.1-Flash-1214, Qwen4-35B-A3B 및 GGUF 양자화 파생 모델 등재됨.</span></li></ol><div class="tags"><span class="tag">모두의 AI</span><span class="tag">ChatGPT</span><span class="tag">KakaoTalk</span><span class="tag">ChatGPT Skydive</span><span class="tag">피클</span></div></article><article class="source-card"><div class="src-head"><h3>learning-masters</h3><span class="kind">kakao-open · 84건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">메타 뮤즈, 국내 출시 나흘 만에 하루 46만 명 이용. 트래픽 폭증 여파로 뮤즈·스레드·인스타가 일시 먹통 상태였고, 논의가 데이터센터·AI 인프라 부족 문제로 확장됨.</span></li><li><span class="n"></span><span class="t">실시간 컴퓨터 조작 기능 공유됨. 기존 ChatGPT 컴퓨터 조작 대비 기본 모드 약 17배, 최고속 모드 약 26배 빠르다는 내용임. GPT 주간 한도 리셋 소식과 함께 &#x27;유일한 허들은 토큰&#x27;이라는 공감대 형성됨.</span></li><li><span class="n"></span><span class="t">김문정, 사람이 쓰는 도구보다 에이전트 능력을 키우는 +@ 도구가 선택받을 것이라는 관점 제시. 구독형 웹서비스 수익화에는 회의적 입장임.</span></li><li><span class="n"></span><span class="t">전화·카카오톡 기반 &#x27;모두의 AI&#x27; 정식 출시. 이호철의 과기정통부 국민인공지능서비스혁신추진단 파견 소식과 공공서비스 아이디어 모집 공지 있음.</span></li><li><span class="n"></span><span class="t">도구 추천 이어짐: 미국 번호로 에이전트가 전화를 걸어주는 pally, 로컬 LLM을 지원하는 Acrylic, Codex 사용량 차감 없는 닷츠 astra 6.3 ultra 지시 팁. 옵시디언 2차 세미나는 다음 주 화요일 오후 8시 줌 진행 예정.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">모두의 AI</span><span class="tag">ChatGPT</span><span class="tag">GPT-6.3 Astra</span><span class="tag">KakaoTalk</span></div></article><article class="source-card"><div class="src-head"><h3>youtube:빌더조쉬</h3><span class="kind">youtube · 11건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">클로드 코드 중심 활용 사례 영상 다수 공개, 지점 매출 파일 12개를 74초 만에 표 하나로 통합한 업무 자동화 사례 포함.</span></li><li><span class="n"></span><span class="t">마크잇다운 등 플러그인 5개, 영상 저장소 5개, 3D 도구 5개와 블렌더 연동 시연. PPT 4장 0.4초 텍스트 변환, 20초 수채화 영상 16분 제작, 크리스마스 마을 27분 구축, 선 그림 2장 기반 게임 장면 31분 완성 기록 있음.</span></li><li><span class="n"></span><span class="t">나노바나나 3(제미나이 앱) 한 문장 사진 4곳 편집, 클로드 PPT 템플릿 12개, 지크 연결 AI 드라마 제작 스킬 무료 배포 등 생성형 도구 활용 소개.</span></li><li><span class="n"></span><span class="t">워크코어 문병용·그릿지 이하늘 대표 출연, 30년치 글과 메일 투입 후 AI가 질문 300개를 생성한 개인 지식 자산화 사례 공유.</span></li><li><span class="n"></span><span class="t">클로드 먼저 질문하기 기법으로 빈칸 많은 송년회 메일 조건 8개 도출, 모두의 AI로 로그인 없이 회의 메모 6건 6초 표 정리 사례 포함.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">모두의 AI</span><span class="tag">Claude Code</span><span class="tag">Gemini</span><span class="tag">나노바나나 3</span></div></article><article class="source-card"><div class="src-head"><h3>youtube:샘 호트만</h3><span class="kind">youtube · 2건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">클로드 코드(Claude Code)만으로 편집 프로그램 없이 영상을 완성하는 무료 도구 5종 소개 영상 공개.</span></li><li><span class="n"></span><span class="t">메모리 용량보다 큰 350억(35B) 파라미터 AI 모델을 개인 PC에서 돌리는 방법 소개 영상 공개, 로컬 LLM 추천부터 실행까지 다룸.</span></li><li><span class="n"></span><span class="t">신규 영상 2편 업로드에 그친 날로 메시지 적음, 주제는 Claude Code 활용과 로컬 추론 두 갈래임.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">Claude Code</span></div></article><article class="source-card"><div class="src-head"><h3>youtube:시민개발자 구씨</h3><span class="kind">youtube · 2건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">GPT-6.3 아스트라 출시를 다룬 신규 영상 공개, 힉스필드(Higgsfield)를 붙여 영상·디자인 생성 성능을 직접 시험함.</span></li><li><span class="n"></span><span class="t">제미나이 나노바나나 3로 포스터 한 장을 레이어 4장으로 분리하는 실험 영상 공개.</span></li><li><span class="n"></span><span class="t">두 영상 모두 이미지·영상 생성 모델 실사용 테스트 중심의 업로드임.</span></li></ol><div class="tags"><span class="tag">GPT-6.3 Astra</span><span class="tag">Gemini</span><span class="tag">나노바나나 3</span><span class="tag">Higgsfield</span></div></article><article class="source-card"><div class="src-head"><h3>youtube:짐코딩</h3><span class="kind">youtube · 2건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">짐코딩 채널 쇼츠 2편 업로드, 모두 Claude Code 결과물의 뻔함 탈피가 주제임.</span></li><li><span class="n"></span><span class="t">Claude Code로 사이트를 나만의 버전으로 새로 만드는 오픈소스 Craft Anything 소개.</span></li><li><span class="n"></span><span class="t">게임·웹사이트·앱 분야별 Claude Code 활용 깃허브 저장소 3개 소개.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">Claude Code</span><span class="tag">Craft Anything</span></div></article><article class="source-card"><div class="src-head"><h3>youtube:코드팩토리</h3><span class="kind">youtube · 2건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">코드팩토리 본인 발언 2건뿐인 저활동 상태, 고압수 샤워 언급과 &#x27;Skydive&#x27;를 올해 인류 최고 업적으로 평가한 짧은 감탄성 코멘트 위주로 기술 논의 없음.</span></li></ol><div class="tags"><span class="tag">ChatGPT Skydive</span></div></article><article class="source-card"><div class="src-head"><h3>샘호트만</h3><span class="kind">kakao-open · 109건</span></div><ol class="three-line"><li><span class="n"></span><span class="t">OpenAI Skydive(음성·텍스트 기반 실시간 컴퓨터 제어) 공개 이후 FreeFall·OpenSky·Altitude·localdive·OpenDive·OpenSkydive 등 오픈소스 대안 6종 공유됨.</span></li><li><span class="n"></span><span class="t">샘호트만, Claude 사용량 한도 대응 방법 정리. 구독 상향 대신 맥락·작업 강도 축소, 한 채팅 한 주제 원칙, Research mode·상위 모델 선별 사용 권고함.</span></li><li><span class="n"></span><span class="t">샘호트만, persistent agent 설계의 핵심을 prompt가 아닌 runtime으로 정리. 외부 상태 저장, thread 재개, 주기적 memory 정리, 권한·비용 한도 runtime 통제 제시함.</span></li><li><span class="n"></span><span class="t">다수 채팅방 홍보와 전송 자동화로 카톡 계정이 정지된 사례가 잇따라 언급됨. 수집보다 전송 단속이 훨씬 엄격하다는 경험담 공유됨.</span></li><li><span class="n"></span><span class="t">네이버 버드 에이전트 출시에는 구글 연동 미비로 뒤처진다는 평가 우세. Anthropic Engineering 글 20선, hermes-agent·PageIndex·llmfit, Trivy·Gitleaks·Promptfoo 등 링크 대량 큐레이션됨.</span></li></ol><div class="tags"><span class="tag">Claude</span><span class="tag">모두의 AI</span><span class="tag">ChatGPT</span><span class="tag">GPT-6.3 Astra</span><span class="tag">KakaoTalk</span></div></article>
+<div class="section-label"><span class="title">오늘의 기술 언급</span><span class="rule"></span><span class="right">Top 10</span></div><div class="tech-table"><div class="tech-row"><span class="rank">01</span><div><div class="name">Claude</div><div class="ctx">안전필터 거절 증가와 사용량 한도 관리 팁 공유, 축적된 맥락 때문에 타 모델 전환 비용이 높다는 언급.</div></div><span class="freq">13</span></div><div class="tech-row"><span class="rank">02</span><div><div class="name">모두의 AI</div><div class="ctx">2,500억 원 투입 국가 무료 AI 서비스 출시 직후 접속 장애·기능 미비로 &#x27;피클봇보다 못하다&#x27;는 혹평 집중.</div></div><span class="freq">10</span></div><div class="tech-row"><span class="rank">03</span><div><div class="name">ChatGPT</div><div class="ctx">워크·챗 사용량 통합과 함께 주간 한도 리셋, 통합 후 한도 소진이 빨라졌다는 체감 보고.</div></div><span class="freq">10</span></div><div class="tech-row"><span class="rank">04</span><div><div class="name">GPT-6.3 Astra</div><div class="ctx">Fable 5.2보다 저렴한 가격에 동급 이상 코딩 성능, 로컬 에이전트용 스킬·하네스 제작 벤치마크 99.52점 1위로 코딩 주력 모델 전환 사례 다수.</div></div><span class="freq">8</span></div><div class="tech-row"><span class="rank">05</span><div><div class="name">KakaoTalk</div><div class="ctx">카톡 자동화·다수 방 홍보 시 계정 정지 사례 다수, 수집보다 전송 단속이 엄격하다는 경험담.</div></div><span class="freq">8</span></div><div class="tech-row"><span class="rank">06</span><div><div class="name">Claude Code</div><div class="ctx">업무 자동화·3D 장면·영상 제작 등 유튜브 실습 콘텐츠의 공통 기반 도구.</div></div><span class="freq">7</span></div><div class="tech-row"><span class="rank">07</span><div><div class="name">Gemini</div><div class="ctx">제미나이 에이전트 발표와 맥용 앱 무료 작업 위임 기능, OpenAI와의 에이전트 경쟁 구도 형성.</div></div><span class="freq">7</span></div><div class="tech-row"><span class="rank">08</span><div><div class="name">ChatGPT Skydive</div><div class="ctx">화면 실시간 영상 인식 기반 ChatGPT 컴퓨터 조작 기능, 기존 대비 최대 26배 속도·OSWorld 11분→2분 단축으로 올해 최대 발표라는 평가.</div></div><span class="freq">6</span></div><div class="tech-row"><span class="rank">09</span><div><div class="name">Meta Muse</div><div class="ctx">국내 출시 나흘 만에 일 46만 명 이용, 트래픽 폭증 장애에 이어 Windows 앱 출시로 PC 제어 지원.</div></div><span class="freq">6</span></div><div class="tech-row"><span class="rank">10</span><div><div class="name">피클</div><div class="ctx">일 120만 명 이용 국산 AI 에이전트, 모두의 AI보다 낫다는 비교 기준으로 거론.</div></div><span class="freq">6</span></div></div>
+<div class="section-label"><span class="title">교차 주제</span><span class="rule"></span><span class="right">18</span></div><article class="cross-card"><h3>모두의 AI 출시와 성능·정치 논란</h3><p class="desc">정부 주도 서비스 모두의 AI 정식 출시를 두고 여러 방에서 동시 반응 발생. ai-friends·ai-frontier에서는 성능 비판, ai-frontier에서는 예산 논란과 대통령 서한, 샘호트만에서는 정치 편향 문제 제기 있음. 빌더조쉬 채널은 회의 메모 정리 용도로 실사용 사례 소개함.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">ai-frontier</span><span class="chip">learning-masters</span><span class="chip">샘호트만</span><span class="chip">youtube:빌더조쉬</span></div></article><article class="cross-card"><h3>OpenAI Skydive 컴퓨터 사용 에이전트</h3><p class="desc">ChatGPT에 붙은 컴퓨터 직접 조작 에이전트 Skydive가 이날 가장 넓게 퍼진 화제임. 코드팩토리는 올해 최고 업적으로 평가했고, 샘호트만에서는 오픈소스 대안 공유, learning-masters에서는 AI의 컴퓨터 직접 조작 흐름으로 논의됨.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">ai-frontier</span><span class="chip">youtube:코드팩토리</span><span class="chip">샘호트만</span><span class="chip">learning-masters</span></div></article><article class="cross-card"><h3>GPT-6.3 Astra 성능 체감</h3><p class="desc">GPT-6.3 Astra 성능 평가가 여러 방에서 이어짐. ai-friends는 Fable 5.2와의 비교와 리팩터링 체감 공유, 시민개발자 구씨는 힉스필드 연동 사례 소개, 샘호트만에서는 성능 평가 논의 있음.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">youtube:시민개발자 구씨</span><span class="chip">샘호트만</span></div></article><article class="cross-card"><h3>DeepSeek-V4.1-Flash 공개</h3><p class="desc">DeepSeek-V4.1-Flash 공개 소식이 ai-friends에 공유됐고, ai-frontier에서는 트렌딩 진입으로 다시 언급됨. 경량 오픈 모델의 빠른 확산 신호로 볼 만함.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">ai-frontier</span></div></article><article class="cross-card"><h3>Hermes 에이전트 모바일 앱 출시</h3><p class="desc">Hermes 에이전트의 모바일 앱 출시 소식이 ai-friends와 ai-frontier에서 함께 다뤄짐. 에이전트 클라이언트의 모바일 확장 사례임.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">ai-frontier</span></div></article><article class="cross-card"><h3>Meta Muse 출시와 접속 혼잡</h3><p class="desc">ai-friends에서 Meta Muse 윈도우 출시 소식이 공유됨. learning-masters에서는 출시 직후 서버 마비와 초대 코드 공유가 이어져 초기 수요 과열 확인됨.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">learning-masters</span></div></article><article class="cross-card"><h3>네이버 버드 에이전트 출시</h3><p class="desc">네이버 버드 봇·에이전트 출시가 ai-friends와 샘호트만에서 동시에 화제가 됨. 국내 포털의 에이전트 시장 진입 사례로 주목받음.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">샘호트만</span></div></article><article class="cross-card"><h3>로컬 LLM 실행과 양자화</h3><p class="desc">35B급 모델 로컬 구동이 공통 관심사임. ai-frontier는 Qwen4-35B-A3B 양자화, 샘 호트만 채널은 350억 모델 실행 시연, ai-friends는 Qwen3.8 벤치마크와 SoloSpec 로컬 가속을 다룸. learning-masters에서는 망분리 환경의 로컬 LLM 활용 논의 있음.</p><div class="chips"><span class="chip">ai-frontier</span><span class="chip">youtube:샘 호트만</span><span class="chip">ai-friends</span><span class="chip">learning-masters</span></div></article><article class="cross-card"><h3>에이전트 하네스 설계</h3><p class="desc">에이전트 성능을 모델보다 하네스가 좌우한다는 관점이 여러 방에서 반복됨. ai-friends는 ornith 하네스 벤치마크, ai-frontier는 하네스 논문, 샘호트만은 런타임·하네스 설계 논의를 다룸.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">ai-frontier</span><span class="chip">샘호트만</span></div></article><article class="cross-card"><h3>옵시디언 기반 지식관리</h3><p class="desc">옵시디언이 두 방에서 등장함. ai-friends는 LLM wiki 볼트 구성 사례, learning-masters는 옵시디언 세미나·웨비나 공지임.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">learning-masters</span></div></article><article class="cross-card"><h3>나노바나나 3 이미지 편집</h3><p class="desc">나노바나나 3 활용법이 두 유튜브 채널에서 다뤄짐. 빌더조쉬는 사진 편집, 시민개발자 구씨는 레이어 분리 기능 중심으로 소개함.</p><div class="chips"><span class="chip">youtube:빌더조쉬</span><span class="chip">youtube:시민개발자 구씨</span></div></article><article class="cross-card"><h3>클로드 코드 영상 제작·편집 자동화</h3><p class="desc">클로드 코드로 영상 제작·편집 파이프라인을 자동화하는 튜토리얼이 빌더조쉬와 샘 호트만 채널에 함께 올라옴. 코딩 에이전트의 용도가 콘텐츠 제작으로 넓어지는 흐름임.</p><div class="chips"><span class="chip">youtube:빌더조쉬</span><span class="chip">youtube:샘 호트만</span></div></article><article class="cross-card"><h3>AI 영상 생성 도구</h3><p class="desc">AI 영상·디자인 생성 도구 소개가 시민개발자 구씨 채널과 샘호트만 방에서 함께 나옴.</p><div class="chips"><span class="chip">youtube:시민개발자 구씨</span><span class="chip">샘호트만</span></div></article><article class="cross-card"><h3>클로드 코드 플러그인·오픈소스 확장</h3><p class="desc">클로드 코드를 플러그인·스킬과 깃허브 오픈소스로 확장하는 방법이 빌더조쉬와 짐코딩 채널에서 함께 소개됨.</p><div class="chips"><span class="chip">youtube:빌더조쉬</span><span class="chip">youtube:짐코딩</span></div></article><article class="cross-card"><h3>AI 슬라이드·발표 자료 생성</h3><p class="desc">빌더조쉬는 클로드로 PPT 발표 자료를 만드는 과정을 다룸. 샘호트만에서는 AI 슬라이드의 슬롭 결과물 회피 요령을 논의함.</p><div class="chips"><span class="chip">youtube:빌더조쉬</span><span class="chip">샘호트만</span></div></article><article class="cross-card"><h3>AI 결과물의 뻔함·슬롭 탈출</h3><p class="desc">AI가 만든 결과물이 비슷비슷해지는 문제에 대한 대응이 공통 주제임. 짐코딩은 뻔한 결과물 탈출 기법, 샘호트만은 슬라이드 슬롭 회피를 다룸.</p><div class="chips"><span class="chip">youtube:짐코딩</span><span class="chip">샘호트만</span></div></article><article class="cross-card"><h3>AI 사용량·토큰 한도 관리</h3><p class="desc">구독 사용량과 토큰 한도 문제가 반복 화제임. ai-friends는 ChatGPT 사용량 통합 리셋, learning-masters는 개발 허들이 되는 토큰 부족, 샘호트만은 Claude 사용량 관리와 안티그라비티 잔여 Gemini 토큰 활용을 다룸.</p><div class="chips"><span class="chip">ai-friends</span><span class="chip">learning-masters</span><span class="chip">샘호트만</span></div></article><article class="cross-card"><h3>AI 앱 바이럴 마케팅</h3><p class="desc">AI 앱 홍보용 바이럴 전략과 레퍼런스가 learning-masters와 샘호트만 방에서 함께 공유됨.</p><div class="chips"><span class="chip">learning-masters</span><span class="chip">샘호트만</span></div></article>
+<footer class="fin">— FIN · 지식캐쳐 —</footer>
+</div>
+</body>
+</html>
